@@ -1,0 +1,32 @@
+{
+  "id": "dsay4cs1j1kw7vrcwz1n",
+  "title": {
+    "en": "",
+    "zh": "協會PCIe Gen 6 vs Allion CLB6.0 比較 (Part1)"
+  },
+  "summary": {
+    "en": "",
+    "zh": ""
+  },
+  "date": "2026-11-10",
+  "author": "",
+  "tags": [],
+  "products": [],
+  "cover": "",
+  "published": true,
+  "body": {
+    "zh": "繼上一篇文章我們比較了協會 PCIe Gen5 & PCIe Gen6的相關特性，相信看官們已經清楚了解了不同Generation 治具特性的差異，量測時使用新治具是必需的。接下來我們將和大家介紹百佳泰全新推出的PCIe Gen6 治具，並透過與協會治具的測試比較，供大家參考，讓大家了解Allion 治具的快易好……\n\n本篇將比較兩種Gen6 治具產品在以下面向的差異：\n\n- Impedance的差異\n- Insertion Loss @16GHz\n\n在開始測試之前，針對Gen 6 還是先科普一下，\n\n1. Loss Budget 從36dB 變成 32dB。\n2. Add-in Card Insertion Loss Budget 從9.5dB 變成 8.5dB。\n\n![截圖](/uploads/articles/dsay4cs1j1kw7vrcwz1n/5e8d66cff9.png)\n\nPs.參考PCI-SIG Slide 圖片，\n\n在測試設定上，我們使用R&S 67GHz VNA\n\n並且以協會PCIe Gen6 CBB作為標準基板，作為比較的標準，\n\n**Impedance Measure Setting:**\n\nRise Time ： 23.125ps\n\nRise Time Definition： 10%~90%\n\n**Insertion Loss Setting:**\n\nStart Frequency Range ： 10MHz\n\nStop Frequency Range ： 40GHz\n\nLook at 16GHz/24.5GHz/36GHz\n\n我們採用短中長三對來呈現出測試的共通性和一致性。\n\n在測試中，我們使用CLB Tx0/Tx8/Tx15 對應 CBB Rx0/Rx8/Rx15\n\n以及 CLB Rx0/Rx8/Rx15 對應 CBB Tx0/Tx8/Tx15\n\n**1. Impedance**\n\nPCIe CEM Gen6 CLB：\n\n![截圖](/uploads/articles/dsay4cs1j1kw7vrcwz1n/503f439ce5.png)\n\n\n\n| CBB Tx0 + CLB Rx0 | CBB Tx8 + CLB Rx8 | CBB Tx15 + CLB Rx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/247d4c01a7.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/d6124db5c5.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/8b862a5b43.jpg)\n\nAllion PCIe CEM CLB6.0：\n\n| CBB Rx0 + CLB Tx0 | CBB Rx8 + CLB Tx8 | CBB Rx15 + CLB Tx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/60faa7b385.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/14a66f6350.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/768e6c20ff.jpg)\n\n| CBB Tx0 + CLB Rx0 | CBB Tx8 + CLB Rx8 | CBB Tx15 + CLB Rx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/2b83405efb.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/b2668eac95.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/281fb3cea6.jpg)\n\n**2. Insertion Loss@16GHz**\n\nPCIe CEM Gen6 CLB：\n\n| CBB Rx0 + CLB Tx0 | CBB Rx8 + CLB Tx8 | CBB Rx15 + CLB Tx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/b207177f0c.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/9330364f62.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/c871d23299.jpg)\n\n| CBB Tx0 + CLB Rx0 | CBB Tx8 + CLB Rx8 | CBB Tx15 + CLB Rx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/4fdd42998f.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/9b735bdf11.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/65ba082536.jpg)\n\nAllion PCIe CEM CLB6.0：\n\n| CBB Rx0 + CLB Tx0 | CBB Rx8 + CLB Tx8 | CBB Rx15 + CLB Tx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/f149bb0d13.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/41cefa566e.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/4991617eb2.jpg)\n\n| CBB Tx0 + CLB Rx0 | CBB Tx8 + CLB Rx8 | CBB Tx15 + CLB Rx15 |\n| --- | --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/67eee6e7c5.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/e45f3c333a.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/52907e36e0.jpg)\n\n我們將Allion CLB6.0 & PCI-SIG Gen6測試結果，做了一個簡易的整理，\n\n- 左邊Allion VS 右邊Gen6\n- Impedance Comparison\n\n| Allion CLB Tx0 to CBB Rx0 | GEN6 CBB Rx0 to CLB Tx0 |\n| --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/c2e04a73f9.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/2826c2ea1e.jpg)\n\n| Allion CLB Rx0 to CBB Tx0 | GEN6 CLB Rx0 to CBB Tx0 |\n| --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/5562a3da0a.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/aab81f1a55.jpg)\n\nConclusion:\n\n從阻抗的表現上，我們發現Allion CLB6.0 治具在Mating的部份阻抗反射相對於PCI-SIG的治具比較大一些，而且明顯發現Tx & Rx承現不同的阻抗反射的變化（Rx部份的阻抗特性優於Tx的部份），我們可以推斷PCB正反面的控制有些不平衡。雖然阻抗依舊符合協會的規範，但應該還有進步的空間。至於這樣的狀況的對信號的量測以及Insertion Loss的影響，讓我們繼續看下去。\n\n- Insertion Loss Comparison\n\n| Allion CLB Tx0 to CBB Rx0 | GEN6 CLB Tx0 to CBB Rx0 |\n| --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/7aed49cc59.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/3ca0022ac1.jpg)\n\n| Allion CLB Rx0 to CBB Tx0 | GEN6 CLB Rx0 to CBB Tx0 |\n| --- | --- |\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/862c899494.jpg)\n\n![](/uploads/articles/dsay4cs1j1kw7vrcwz1n/bb5b9f51bd.jpg)\n\nConclusion:\n\n從Insertion Loss@16GHz的表現上來看，阻抗的影響並未對Insertion Loss 造成太大的影響，測試結果依然親眼，\n\na.在CLB Tx + CBB Rx 的連接量測上，在16GHz的量測點上，Tx的信號：Allion vs. PCI-Sig 只有著 0.0416 dB差異。\n\nb.在CLB Rx + CBB Tx 的連接量測上，在16GHz的量測點上，Rx的信號：Allion 比協會PCI-SIG 有更好的Performance 差異約為1.339 dB。\n\n我們可以發現Allion CEM CLB6.0 Tx端的表現完全和PCI-SIG Gen6的治具幾乎一模一樣，而Allion CEM CLB6.0 Rx端的表現更是超越PCI-SIG Gen6的表現。\n\n最終結論：雖然Allion 治具有別於協會採用MMPX的連接器，而是採用集成式SMPM的連接器，卻因此讓使用者減少了安裝線材、組建測試上的繁文縟節，**快速插拔而且簡易安裝**。另外一個最大的優勢在於集成之後，板子的尺寸以及零件佈局更能有效的減少，達到設計上的減少信號Loss，有**更好的信號品質**。再來一個最大的優勢，所有的Formfactor 都採用一片式的設計，不用在測試的過程中，需要關機更換板子，重新接線，重新開機，再重新測試。百佳泰全新PCIe 治具讓你一片測到底。",
+    "en": ""
+  },
+  "version": "1.0.0",
+  "updated": "2026-11-10",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.0",
+      "date": "2026-11-10",
+      "note": "初版上架"
+    }
+  ]
+}

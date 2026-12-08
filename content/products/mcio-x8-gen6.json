@@ -1,0 +1,155 @@
+{
+  "model": "APT25044",
+  "category": "mcio",
+  "name": {
+    "en": "MCIO x8 PCIe 6.0 Test Fixture",
+    "zh": "PCIe MCIO 8i CLB Test Fixture"
+  },
+  "tagline": {
+    "en": "MCIO 8i breakout for 64 GT/s PAM4, with a matching 2x-Thru de-embedding board",
+    "zh": "為 64 GT/s PAM4 設計的 MCIO 8i 引出治具，附 2x-Thru 去嵌入板"
+  },
+  "price": "USD$10000.00",
+  "rev": "B",
+  "order": 1,
+  "published": true,
+  "images": [
+    "/uploads/products/apt25044.png",
+    "/uploads/products/apt25044-2.png",
+    "/uploads/products/apt25044-3.png",
+    "/uploads/products/apt25044-4.png",
+    "/uploads/products/apt25044-5.png"
+  ],
+  "desc": {
+    "zh": "將 MCIO 8i 連接器的 8 組 Tx/Rx 差分對與 REFCLK 引出到同軸接頭，用於示波器與 VNA 量測。\n\n治具走線以 **85 Ω** 差分阻抗控制，REFCLK 以 **100 Ω ±10%** 控制；每片出貨都附 TDR 與 IL 量測報告。",
+    "en": "Breaks out all eight Tx/Rx differential pairs and REFCLK of an MCIO 8i connector to coaxial connectors for scope and VNA measurements.\n\nTraces are controlled to **85 Ω** differential, REFCLK to **100 Ω ±10%**. Every unit ships with a TDR and IL report."
+  },
+  "features": {
+    "en": [
+      "Supports PCIe 6.0 64 GT/s PAM4 and PCIe 5.0 32 GT/s",
+      "Matching 2x-Thru board for IEEE 370 de-embedding",
+      "Per-unit TDR impedance and Sdd21 IL report",
+      "Dedicated REFCLK breakout for jitter measurements"
+    ],
+    "zh": [
+      "支援 PCIe 6.0 64 GT/s PAM4 與 PCIe 5.0 32 GT/s",
+      "配套 2x-Thru 板，可依 IEEE 370 去嵌入",
+      "逐片 TDR 阻抗與 Sdd21 插入損耗出貨報告",
+      "REFCLK 獨立引出，方便抖動量測"
+    ]
+  },
+  "specs": [
+    {
+      "k": {
+        "en": "Connector",
+        "zh": "連接器"
+      },
+      "v": {
+        "en": "",
+        "zh": "SFF-TA-1016 MCIO 8i"
+      }
+    },
+    {
+      "k": {
+        "en": "Lanes",
+        "zh": "通道數"
+      },
+      "v": {
+        "en": "x8 (8 Tx + 8 Rx pairs)",
+        "zh": "x8（Tx/Rx 各 8 對）"
+      }
+    },
+    {
+      "k": {
+        "en": "Data rate",
+        "zh": "資料速率"
+      },
+      "v": {
+        "en": "",
+        "zh": "64 GT/s PAM4 / 32 GT/s NRZ"
+      }
+    },
+    {
+      "k": {
+        "en": "Differential impedance",
+        "zh": "差分阻抗"
+      },
+      "v": {
+        "en": "",
+        "zh": "85 Ω ±10%"
+      }
+    },
+    {
+      "k": {
+        "en": "REFCLK impedance",
+        "zh": "REFCLK 阻抗"
+      },
+      "v": {
+        "en": "",
+        "zh": "100 Ω ±10%"
+      }
+    },
+    {
+      "k": {
+        "en": "Test connectors",
+        "zh": "量測接頭"
+      },
+      "v": {
+        "en": "",
+        "zh": "2.92 mm"
+      }
+    },
+    {
+      "k": {
+        "en": "De-embedding",
+        "zh": "去嵌入"
+      },
+      "v": {
+        "en": "2x-Thru (IEEE 370)",
+        "zh": "2x-Thru（IEEE 370）"
+      }
+    },
+    {
+      "k": {
+        "en": "Shipping data",
+        "zh": "出貨量測"
+      },
+      "v": {
+        "en": "TDR Zdiff, Sdd21 IL (VNA 0.1 MHz–40 GHz)",
+        "zh": "TDR Zdiff、Sdd21 IL（VNA 0.1 MHz–40 GHz）"
+      }
+    }
+  ],
+  "manuals": [],
+  "match": [
+    "Host",
+    "MCIO",
+    "PCIe"
+  ],
+  "version": "1.0.4",
+  "updated": "2026-11-05",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.4",
+      "date": "2026-11-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.3",
+      "date": "2026-10-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.2",
+      "date": "2026-10-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.1",
+      "date": "2026-10-05",
+      "note": "小修正"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "steps": [
+    {
+      "id": "types",
+      "title": {
+        "zh": "治具類型",
+        "en": "Fixture type"
+      },
+      "q": {
+        "zh": "您在找哪一類治具？",
+        "en": "What kind of fixtures are you looking for?"
+      },
+      "hint": {
+        "zh": "可複選",
+        "en": "Select all that apply"
+      },
+      "required": true,
+      "multi": true,
+      "groups": [
+        {
+          "id": "g-types",
+          "title": {
+            "zh": "",
+            "en": ""
+          },
+          "kind": "options",
+          "options": [
+            "CableConn",
+            "PCIe",
+            "USB",
+            "DP/HDMI"
+          ],
+          "ph": "",
+          "showIf": {
+            "step": "",
+            "any": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "dut",
+      "title": {
+        "zh": "待測物 DUT",
+        "en": "DUT"
+      },
+      "q": {
+        "zh": "要測試的 DUT 是哪一種？",
+        "en": "What kind of DUT are you going to test?"
+      },
+      "hint": {
+        "zh": "",
+        "en": ""
+      },
+      "required": true,
+      "multi": true,
+      "groups": [
+        {
+          "id": "g-dut",
+          "title": {
+            "zh": "",
+            "en": ""
+          },
+          "kind": "options",
+          "options": [
+            "Host",
+            "Device"
+          ],
+          "ph": "",
+          "showIf": {
+            "step": "",
+            "any": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff",
+      "title": {
+        "zh": "介面規格",
+        "en": "Form factor"
+      },
+      "q": {
+        "zh": "請選擇需要的規格 / Form factor",
+        "en": "Which form factors do you need?"
+      },
+      "hint": {
+        "zh": "可複選；不確定可直接下一步",
+        "en": "Select all that apply, or skip if unsure"
+      },
+      "required": false,
+      "multi": true,
+      "groups": [
+        {
+          "id": "g-pcie",
+          "title": {
+            "zh": "PCIe / CableConn Form factor",
+            "en": "PCIe / CableConn form factor"
+          },
+          "kind": "options",
+          "options": [
+            "CEM",
+            "OCP/NIC3.0",
+            "E1/E3",
+            "M.2",
+            "U.2/U.3",
+            "MCIO"
+          ],
+          "ph": "",
+          "showIf": {
+            "step": "types",
+            "any": [
+              "PCIe",
+              "CableConn"
+            ]
+          }
+        },
+        {
+          "id": "g-usb",
+          "title": {
+            "zh": "USB Form factor",
+            "en": "USB form factor"
+          },
+          "kind": "options",
+          "options": [
+            "USB-C 2.0",
+            "USB-C 3.0",
+            "USB-A 2.0",
+            "USB-A 3.0"
+          ],
+          "ph": "",
+          "showIf": {
+            "step": "types",
+            "any": [
+              "USB"
+            ]
+          }
+        },
+        {
+          "id": "g-dp",
+          "title": {
+            "zh": "DP / HDMI 請說明需要的 Form factor",
+            "en": "DP / HDMI: please specify the form factor"
+          },
+          "kind": "text",
+          "options": [],
+          "ph": "DP 2.1 Plug / HDMI 2.1 Receptacle",
+          "showIf": {
+            "step": "types",
+            "any": [
+              "DP/HDMI"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "version": "1.0.0",
+  "updated": "",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": []
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ehset-modes",
+  "title": {
+    "en": "USB 2.0 EHSET test-mode quick reference",
+    "zh": "USB 2.0 EHSET 測試模式速查表"
+  },
+  "summary": {
+    "en": "The VID/PID pairs and test modes used for embedded host electrical testing.",
+    "zh": "嵌入式主機電氣測試常用的 VID/PID 與對應測試模式。"
+  },
+  "date": "2026-07-20",
+  "author": "Casper Lee",
+  "tags": [
+    "USB 2.0",
+    "EHSET"
+  ],
+  "products": [
+    "usb2-ehset"
+  ],
+  "cover": "",
+  "published": true,
+  "body": {
+    "zh": "## VID 0x1A0A 測試模式\n\n| PID | 測試模式 |\n|---|---|\n| 0x0101 | Test_SE0_NAK |\n| 0x0102 | Test_J |\n| 0x0103 | Test_K |\n| 0x0104 | Test_Packet |\n| 0x0106 | HS Host Port Suspend/Resume |\n| 0x0107 | Single Step Get Device Descriptor |\n| 0x0108 | Single Step Set Feature |\n\n## 使用方式\n\n在治具面板選擇 PID 後重新列舉，待測主機即進入對應模式。",
+    "en": "## Test modes under VID 0x1A0A\n\n| PID | Test mode |\n|---|---|\n| 0x0101 | Test_SE0_NAK |\n| 0x0102 | Test_J |\n| 0x0103 | Test_K |\n| 0x0104 | Test_Packet |\n| 0x0106 | HS Host Port Suspend/Resume |\n| 0x0107 | Single Step Get Device Descriptor |\n| 0x0108 | Single Step Set Feature |\n\n## How to use\n\nPick a PID on the fixture panel and re-enumerate; the host under test enters that mode."
+  },
+  "version": "1.0.0",
+  "updated": "2026-07-20",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": []
+}

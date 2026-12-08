@@ -1,0 +1,45 @@
+{
+  "id": "uudugasfzglmrz7rr5ev",
+  "title": {
+    "en": "",
+    "zh": "新時代的來臨-PCIe Gen6 的全面出擊"
+  },
+  "summary": {
+    "en": "",
+    "zh": "因應AI 伺服器的高速運算的需求，PCIe Gen 5無法滿足其對於頻寬的要求，"
+  },
+  "date": "2026-11-10",
+  "author": "Casper Lee",
+  "tags": [
+    "PCIe",
+    "Test Fixture"
+  ],
+  "products": [],
+  "cover": "",
+  "published": true,
+  "body": {
+    "zh": "百佳泰PCIe 6.0 全新治具：\n\n因應AI 伺服器的高速運算的需求，PCIe Gen 5無法滿足其對於頻寬的要求，\n\n​從 PCIe Gen5 邁向 PCIe Gen6，其背後的需求是為了應對指數級增長的資料量，並為新興技術的發展提供堅實的基礎，\n\n​為實現這些需求，PCIe Gen6 引入了幾項關鍵的技術變革：\n\n​PAM4 (4-level Pulse Amplitude Modulation) 調變：這是 Gen6 實現速度翻倍的核心技術。相較於 Gen5 使用的 NRZ (Non-Return-to-Zero)，PAM4 在每個時脈週期內傳輸 2 個位元，而非 1 個，從而在相同的頻率下倍增了資料傳輸速率。\n\n​FLIT (Flow Control Unit) 編碼：為配合 PAM4 調變，Gen6 採用了基於 FLIT 的編碼，簡化了資料封包處理，並與 FEC 協同工作。\n\n​前向錯誤更正 (FEC) 和 CRC：由於 PAM4 訊號對雜訊更敏感，PCIe Gen6 引入了輕量級的 FEC 來確保資料的完整性和可靠性，同時保持低延遲。\n\n​\n\n​在2022年百佳泰因應客戶苦無量測治具的困擾，投入研發資源，橫空出世，創造了前所未有的PCIe高頻治具，全系列同的Formfactors 完全滿足了客戶端，今天PCIe Gen 6 新世代的來臨，百佳泰承先啟後，一樣成為全球唯一擁有所有FormFactor的PCIe Gen6 治具的驍楚，接下來讓我們來看看並逐一介紹百佳泰全新設計，\n\n1. PCIe E1/E3 CLB6.0\n2. PCIe OCP NIC3.0 CLB6.0\n3. PCIe CEM CLB6.0\n4. PCIe U2/U3 CLB6.0\n5. PCIe M.2 CLB6.0\n\n百佳泰PCIe CLB6.0 擁有前一代以及其他對手所沒有的全新設計工藝，\n\n1. 全新SMPM 模組，由1x4 改良進化到1x8\n2. One Piece的設計，所有的Formfactor 都不需要再不次更換板子、重新換線組裝。",
+    "en": ""
+  },
+  "version": "1.0.2",
+  "updated": "2026-11-10",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.2",
+      "date": "2026-11-10",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.1",
+      "date": "2026-11-10",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.0",
+      "date": "2026-11-10",
+      "note": "初版上架"
+    }
+  ]
+}

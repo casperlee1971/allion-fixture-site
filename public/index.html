@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Allion Labs test fixtures for PCIe, MCIO and USB: product specs, user manuals, technical notes and online quotes.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Test Fixture Solution | Allion Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --soft:#F6F6F8; --pattern:#FAFAFB;
+  --ink:#1E1E1E; --ink2:#393939; --muted:#6E6E73; --line:#E3E3E6;
+  --char:#393939; --char-ink:#FFFFFF; --band:#3B3B3B;
+  --accent:#F2B705; --link:#2B5B8C;
+  --ok:#2E7D4F; --warn:#9A5B12; --bad:#B23A3A;
+  --head:"Raleway","Noto Sans TC","Helvetica Neue",Arial,sans-serif;
+  --body:"Raleway","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.7}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.2;text-wrap:balance;margin:0;color:var(--ink)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:74px;flex-wrap:wrap}
+.brand{font-family:var(--head);font-weight:700;font-size:22px;color:var(--ink);letter-spacing:.005em}
+.brand:hover{text-decoration:none}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav.main a{padding:8px 12px;color:var(--ink2);font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid transparent}
+nav.main a:hover{text-decoration:none;color:var(--ink)}
+nav.main a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{background:none;border:0;padding:5px 10px;cursor:pointer;font-size:13px;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--char);color:var(--char-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--char);background:var(--bg);color:var(--char);padding:9px 20px;cursor:pointer;font-size:14.5px;font-weight:600;letter-spacing:.03em}
+.btn:hover{text-decoration:none;background:var(--soft)}
+.btn.primary{background:var(--char);color:var(--char-ink);box-shadow:0 8px 18px -10px rgba(0,0,0,.55)}
+.btn.primary:hover{background:#262626}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn.ghost-w{border-color:#fff;color:#fff;background:transparent}
+.btn.ghost-w:hover{background:rgba(255,255,255,.12)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* hero */
+.hero{position:relative;min-height:420px;display:grid;place-items:center;color:#fff;text-align:center;background-color:#2E3F4D;background-size:cover;background-position:center;overflow:hidden}
+.hero.facade{background-image:
+  linear-gradient(180deg,rgba(18,26,34,.15),rgba(18,26,34,.55)),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 2px,transparent 2px 54px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 34px),
+  linear-gradient(115deg,#A9BAC6 0%,#5B7282 32%,#2A3A47 58%,#17222B 72%,#6E8697 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35));pointer-events:none}
+.hero .in{position:relative;z-index:1;width:min(1000px,100%);padding:56px 16px}
+.hero .rule{height:2px;background:#fff;opacity:.95}
+.hero h1{color:#fff;font-size:clamp(34px,6vw,68px);font-weight:700;padding:26px 0;letter-spacing:.01em}
+.hero p{margin:22px auto 0;max-width:60ch;font-size:16.5px;color:rgba(255,255,255,.9)}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.band{background:var(--band);text-align:center;padding:64px 16px}
+.band h2{color:rgba(255,255,255,.28);font-size:clamp(36px,6.5vw,76px);font-weight:700;letter-spacing:.01em}
+
+/* pattern section */
+.pat{background-color:var(--pattern);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23ECECEF' stroke-width='1.2'%3E%3Cpath d='M0 104L60 0l60 104z'/%3E%3Cpath d='M-60 104L0 0l60 104M60 104L120 0l60 104'/%3E%3C/g%3E%3Cpath d='M30 52L60 0l30 52z' fill='%23F3F3F5'/%3E%3C/svg%3E");background-size:120px 104px}
+.sec{padding-block:64px}
+.sec-hd{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-hd h2{font-size:32px}
+.center-hd{text-align:center;margin-bottom:34px}
+.center-hd h2{font-size:clamp(28px,4vw,40px)}
+.center-hd p{color:var(--muted);margin:10px auto 0;max-width:62ch}
+.filter{display:grid;gap:8px;max-width:420px;margin-bottom:34px}
+.filter label{font-family:var(--head);font-weight:700;font-size:22px}
+.filter select{border:1px solid #CFCFD4;background:#fff;padding:12px 16px;font-size:16px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23393939' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;padding:2px 8px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.tag.draft{background:#FFF4D6;color:var(--warn);border-color:#F1D48A}
+
+/* product grid (reference style: no card chrome, centered titles) */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
+.pitem{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);gap:10px}
+.pitem:hover{text-decoration:none}
+.pitem .img{width:100%;aspect-ratio:1024/788;position:relative;max-width:100%;transition:transform .25s ease}
+.pitem:hover .img{transform:translateY(-4px)}
+.pitem .img img{width:100%;height:100%;object-fit:contain;display:block}
+.pitem h3{font-size:21px;font-weight:700;line-height:1.35;margin-top:8px}
+.pitem .price{font-size:19px;color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
+.pitem .sub{font-size:13.5px;color:var(--muted);max-width:36ch}
+.ph{position:absolute;inset:0;display:block}
+.ph svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion: reduce){.pitem .img{transition:none}}
+
+/* value section */
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.val{padding:28px 24px;background:#fff;border:1px solid var(--line)}
+.val .n{font-family:var(--head);font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.1em}
+.val h3{font-size:20px;margin:8px 0 8px}
+.val p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* articles */
+.alist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.acard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.acard:hover{text-decoration:none;border-color:#BDBDC2}
+.acard .cv{aspect-ratio:16/9;background:var(--soft);overflow:hidden;position:relative;max-width:100%}
+.acard .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.acard .cvph{position:absolute;inset:0;display:grid;place-items:center;background:var(--band);color:rgba(255,255,255,.32);font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:12px;text-align:center}
+.acard .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.acard .d{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.acard h3{font-size:19px;line-height:1.4}
+.acard p{margin:0;color:var(--muted);font-size:14px}
+.acard .tags{margin-top:auto;padding-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+
+/* product detail */
+.crumb{font-size:13px;color:var(--muted);margin-bottom:22px}
+.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.gallery .main{aspect-ratio:1024/788;background:#fff;border:1px solid var(--line);position:relative;max-width:100%}
+.gallery .main img{width:100%;height:100%;object-fit:contain;display:block}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:76px;height:58px;padding:0;border:1px solid var(--line);cursor:pointer;background:#fff}
+.thumbs button.on{border:2px solid var(--char)}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.pd h1{font-size:clamp(28px,3.6vw,40px);margin:6px 0 10px}
+.pd .price{font-size:26px;font-weight:600;color:var(--ink2);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.pd .lead{font-size:16.5px;color:var(--muted);margin:0 0 16px;display:grid;gap:10px}
+.pd .lead p{margin:0}
+.pd .lead .feat{gap:6px}
+.rev{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin-bottom:18px}
+.pd .acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.feat{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.feat li{padding-left:20px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--accent);border-radius:50%}
+.prose{max-width:68ch}
+.prose p{margin:0 0 14px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:52px 0 24px;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 20px;cursor:pointer;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--char)}
+.tbl-wrap{overflow-x:auto;border-top:2px solid var(--char)}
+table.spec{width:100%;border-collapse:collapse;font-size:14.5px}
+table.spec th,table.spec td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec th{width:34%;font-weight:600;color:var(--ink2);background:var(--soft)}
+table.spec td{font-family:var(--mono);font-size:13.5px}
+.log{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.log li{padding:0 0 18px 20px;position:relative}
+.log li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--char)}
+.log .d{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{padding:32px;text-align:center;color:var(--muted);border:1px dashed #CFCFD4;background:#fff}
+
+/* article detail */
+.art{max-width:780px;margin-inline:auto}
+.art h1{font-size:clamp(28px,4.2vw,44px);margin:8px 0 12px}
+.art .meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-bottom:26px;align-items:center}
+.art .cover{margin-bottom:30px;border:1px solid var(--line)}
+.art .cover img{display:block;width:100%}
+.md{font-size:16px;line-height:1.85}
+.md h2{font-size:26px;margin:36px 0 10px}
+.md h3{font-size:21px;margin:28px 0 8px}
+.md p{margin:0 0 16px}
+.md ul,.md ol{margin:0 0 16px;padding-left:22px}
+.md li{margin-bottom:4px}
+.md img{display:block;max-width:100%;margin:20px 0;border:1px solid var(--line)}
+.md code{font-family:var(--mono);font-size:.86em;background:var(--soft);padding:1px 5px;border:1px solid var(--line)}
+.md pre{background:#2B2B2B;color:#EDEDED;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+.md pre code{background:none;border:0;padding:0;color:inherit}
+.md blockquote{margin:0 0 16px;padding:6px 18px;border-left:3px solid var(--accent);color:var(--muted);background:var(--soft)}
+.md .tw{overflow-x:auto;margin:0 0 16px}
+.md table{border-collapse:collapse;font-size:14px;min-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+.md th{background:var(--soft);font-weight:600}
+
+/* manuals */
+table.man{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+table.man th,table.man td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+table.man th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* contact / FAQ form (reference: underline inputs, wide charcoal button) */
+.faq{max-width:920px;margin-inline:auto}
+.faq .f{display:grid;gap:26px}
+.inq-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.inq-row>*{min-width:0}
+.inq-row .uline input{width:100%;min-width:0}
+.inq-lbl{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:-12px}
+.wiz{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--char)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.steps button{background:none;border:0;border-right:1px solid var(--line);padding:12px 10px;text-align:left;cursor:pointer;color:var(--muted);display:flex;gap:10px;align-items:center;min-width:0}
+.steps button:last-child{border-right:0}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;font-weight:600}
+.steps .tx{font-size:13.5px;font-weight:600;line-height:1.3;min-width:0}
+.steps .tx small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps button.on{color:var(--ink);background:var(--soft)}
+.steps button.on .n{background:var(--char);border-color:var(--char);color:var(--char-ink)}
+.steps button.done .n{background:var(--accent);border-color:var(--accent);color:#1E1E1E}
+.steps button[disabled]{cursor:default;opacity:.55}
+.wbody{padding:24px 24px 8px;display:grid;gap:18px}
+.wq{font-family:var(--head);font-size:19px;font-weight:700;line-height:1.4}
+.wq small{display:block;font-family:var(--body);font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid #CFCFD4;background:var(--bg);padding:12px 14px;cursor:pointer;font-weight:600;font-size:14.5px;text-align:left;min-width:0}
+.opt .bx{flex:none;width:18px;height:18px;border:1.5px solid #9A9AA0;display:grid;place-items:center}
+.opt.on{border-color:var(--char);background:var(--soft)}
+.opt.on .bx{background:var(--char);border-color:var(--char)}
+.opt.on .bx::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.grp{display:grid;gap:10px}
+.grp h4{margin:0;font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.wnav{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:16px 24px 22px;flex-wrap:wrap}
+.wnav .msg{font-size:13.5px;color:var(--bad);flex:1;min-width:160px}
+.recs{display:grid;gap:10px}
+.rec{display:grid;grid-template-columns:auto 96px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);padding:10px 14px;background:var(--bg)}
+.rec.on{border-color:var(--char);box-shadow:inset 3px 0 0 var(--char)}
+.rec .th{width:96px;aspect-ratio:1024/788;position:relative;background:var(--soft);max-width:100%}
+.rec .th img{width:100%;height:100%;object-fit:contain;display:block}
+.rec .nm{min-width:0}
+.rec .nm b{display:block;font-size:15.5px}
+.rec .nm span{font-size:13px;color:var(--muted)}
+.rec .qty{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.rec .qty input{width:64px;border:1px solid #CFCFD4;padding:6px 8px;font-family:var(--mono);background:var(--bg)}
+.fit{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.fit.full{background:#E3F2E8;color:var(--ok)}
+.fit.part{background:#FFF4D6;color:var(--warn)}
+.sumbox{background:var(--soft);border:1px solid var(--line);padding:14px 16px;font-size:14px;display:grid;gap:4px}
+.sumbox b{font-weight:600}
+.done-box{padding:28px 24px;display:grid;gap:14px}
+.done-box pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:14px;font-family:var(--mono);font-size:12.5px;margin:0;max-height:300px;overflow:auto}
+.vtag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;padding:1px 7px;background:var(--char);color:var(--char-ink);letter-spacing:.02em}
+.vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.vbar select,.vbar input{border:1px solid #CFCFD4;background:var(--bg);padding:7px 9px;font-size:13.5px}
+.vbar input{width:min(260px,100%)}
+@media (max-width:760px){
+  .inq-row{gap:12px}
+  .inq-row .uline label{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .inq-row .uline input{font-size:14px;min-width:0;width:100%}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps .tx{display:none}
+  .steps button{justify-content:center}
+  .rec{grid-template-columns:auto 64px minmax(0,1fr)}
+  .rec .th{width:64px}
+  .rec .qty{grid-column:3}
+  .wbody{padding:18px 16px 4px}.wnav{padding:14px 16px 18px}
+}
+.uline{display:grid;gap:4px}
+.uline label{font-size:13px;color:var(--muted)}
+.uline input,.uline textarea{border:0;border-bottom:1px solid #BDBDC2;background:transparent;padding:10px 0;font-size:16px;border-radius:0}
+.uline input:focus,.uline textarea:focus{outline:none;border-bottom-color:var(--char)}
+.uline textarea{resize:vertical;min-height:90px}
+.faq .btn.primary{width:min(340px,100%);padding:15px 20px;font-size:16px}
+.faq .note{font-size:13.5px;color:var(--muted)}
+.faq .note.ok{color:var(--ok)}
+.faq .note.err{color:var(--bad)}
+
+/* footer */
+footer{background:var(--soft);border-top:1px solid var(--line);padding-block:44px 36px;color:var(--ink2);font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:28px}
+.fgrid h4{font-family:var(--head);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;color:var(--ink)}
+.fgrid a{color:var(--ink2);display:block;padding:3px 0}
+.fgrid .sel{user-select:all}
+.linkbtn{background:none;border:0;color:var(--link);cursor:pointer;padding:0;font-size:13px}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* admin */
+.admin-wrap{padding-block:32px 0}
+.admin-bar{background:#FFF7DF;border:1px solid #F1D48A;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px;font-size:14px}
+.adm-grid{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.adm-nav{display:grid;gap:2px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px)}
+.adm-nav button{text-align:left;background:none;border:0;border-left:3px solid transparent;padding:9px 14px;cursor:pointer;color:var(--muted);font-weight:600}
+.adm-nav button.on{border-left-color:var(--char);color:var(--ink);background:var(--soft)}
+.adm-list{background:#fff;border:1px solid var(--line)}
+.adm-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);align-items:center}
+.adm-row:last-child{border-bottom:0}
+.adm-row .t{font-weight:600}
+.adm-row .s{font-size:12.5px;color:var(--muted)}
+.adm-row .msg{font-size:14px;color:var(--ink2);white-space:pre-wrap;margin-top:6px}
+.form{display:grid;gap:22px}
+.fset{background:#fff;border:1px solid var(--line);padding:20px}
+.fset>h3{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fld{display:grid;gap:5px;min-width:0}
+.fld label{font-size:12.5px;color:var(--muted);font-weight:600}
+.fld input[type=text],.fld input[type=date],.fld input[type=number],.fld textarea,.fld select{width:100%;border:1px solid #CFCFD4;background:#fff;padding:8px 10px;font-size:14px}
+.fld textarea{resize:vertical;min-height:80px;line-height:1.55}
+.fld textarea.mdbox{min-height:340px;font-family:var(--mono);font-size:13px}
+.hint{font-size:12px;color:var(--muted)}
+.spec-ed{display:grid;gap:8px}
+.spec-ed .r{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:8px;align-items:center}
+.spec-ed .r.log{grid-template-columns:130px 1fr 1fr auto}
+.spec-ed input{width:100%;border:1px solid #CFCFD4;background:#fff;padding:7px 9px;font-size:13.5px;min-width:0}
+.icon-x{background:#fff;border:1px solid #CFCFD4;width:32px;height:32px;cursor:pointer;color:var(--muted)}
+.icon-x:hover{color:var(--bad);border-color:var(--bad)}
+.imgs{display:flex;gap:10px;flex-wrap:wrap}
+.imgs .it{position:relative;width:128px;height:98px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.imgs .it img{width:100%;height:100%;object-fit:contain;display:block}
+.imgs .it .x{position:absolute;top:4px;right:4px;background:rgba(30,30,30,.8);color:#fff;border:0;width:24px;height:24px;cursor:pointer}
+.imgs .it .first{position:absolute;left:4px;bottom:4px;background:var(--char);color:#fff;font-size:10.5px;padding:1px 6px}
+.upl{width:128px;height:98px;border:1.5px dashed #BDBDC2;display:grid;place-items:center;color:var(--muted);cursor:pointer;font-size:13px;text-align:center;background:#fff}
+.upl:hover{border-color:var(--char);color:var(--ink)}
+.toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.sticky-save{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center;z-index:5;margin-top:22px}
+.status{font-size:13px;color:var(--muted);margin-right:auto}
+.status.err{color:var(--bad)}
+.status.ok{color:var(--ok)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid #CFCFD4;background:#fff;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip.on{border-color:var(--char);color:#fff;background:var(--char)}
+.preview{border:1px solid var(--line);padding:16px 20px;background:#fff;min-height:340px;max-height:640px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--char);color:#fff;padding:11px 20px;font-size:14px;z-index:50}
+
+@media (max-width:980px){ .grid,.alist{grid-template-columns:repeat(2,minmax(0,1fr))} .fgrid{grid-template-columns:1fr 1fr} }
+@media (max-width:860px){
+  .pd,.vals{grid-template-columns:1fr}
+  .adm-grid{grid-template-columns:1fr}
+  .adm-nav{position:static;display:flex;flex-wrap:wrap}
+  .row2,.row3{grid-template-columns:1fr}
+  .spec-ed .r,.spec-ed .r.log{grid-template-columns:1fr 1fr}
+  nav.main{margin-left:0;order:3;width:100%}
+  .tools{margin-left:auto}
+}
+@media (max-width:560px){ .grid,.alist{grid-template-columns:1fr} .grid{gap:36px} .fgrid{grid-template-columns:1fr} .hero{min-height:340px} }
+</style>
+
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" id="brand">Test Fixture Solution</a>
+    <nav class="main" id="nav"></nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="lang-zh" data-action="lang" data-v="zh">中</button>
+        <button id="lang-en" data-action="lang" data-v="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<!-- Netlify Forms reads this hidden form at deploy time. The visible wizard posts the same field names with JavaScript. -->
+<form name="inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="subject">
+  <input type="text" name="company">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <textarea name="requirements"></textarea>
+  <textarea name="products"></textarea>
+  <textarea name="other"></textarea>
+  <input type="text" name="lang">
+  <textarea name="summary"></textarea>
+  <input type="text" name="bot-field" id="inq-bot">
+</form>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blob = u => u ? (/^(https?:)?\//.test(u) ? u : "/uploads/" + u) : "";
+const today = () => new Date().toISOString().slice(0,10);
+const clone = o => JSON.parse(JSON.stringify(o ?? null));
+
+const UI = {
+  zh:{ home:"首頁", products:"網路商店", articles:"技術文章", manuals:"手冊下載", contact:"聯絡", admin:"管理後台", exitAdmin:"回到網站",
+    all:"所有商品", category:"分類", viewAll:"查看全部", latest:"技術文章", specs:"規格", features:"產品特色", docs:"使用手冊",
+    changelog:"規格更新紀錄", updated:"更新於", rev:"版本", download:"下載", noManual:"此產品尚未上傳手冊。", item:"項目", value:"規格值",
+    product:"產品", doc:"文件", version:"版本", size:"大小", copy:"複製", copied:"已複製", draft:"草稿", loading:"內容載入中…",
+    noData:"目前沒有可顯示的內容。", noArticles:"尚無文章。", noProducts:"此分類尚無商品。", nomanuals:"目前沒有已上傳的手冊。",
+    notFound:"找不到這個頁面，可能已被移除。", heroCta1:"瀏覽商品", heroCta2:"聯絡我們", related:"相關產品", inquire:"詢價 / 洽詢",
+    shop:"商店", info:"資訊", askPrice:"請洽詢", faq:"FAQ", faqSub:"對規格、交期或客製需求有疑問？留下訊息，我們會以 Email 回覆。",
+    name:"您的姓名 *", email:"電子郵件 *", company:"公司", message:"訊息", submit:"提交", sending:"送出中…",
+    sent:"已收到您的訊息，我們會盡快回覆。", updates:"網頁更新紀錄", updatesSub:"網站上產品、文章與網站設定的每一次更新，依時間由新到舊排列。", curVer:"目前網站版本", sendErr:"目前無法送出，請改用下方按鈕寄 Email，或直接來信：", needFields:"請填寫姓名與電子郵件。", sendFail:"目前無法送出，請直接來信：",
+    about:"關於我們", aboutProduct:"洽詢商品",
+    inqTitle:"FAQ・線上詢價", inqSub:"依序回答幾個問題，系統會列出符合需求的治具。勾選想要的產品後送出，我們會以 Email 回覆報價與交期。",
+    s1:"治具類型", s1q:"您在找哪一類治具？", s1h:"可複選", s2:"待測物 DUT", s2q:"要測試的 DUT 是哪一種？",
+    s3:"介面規格", s3q:"請選擇需要的規格 / Form factor", s3h:"可複選；不確定可直接下一步",
+    s4:"推薦產品", s4q:"以下是符合您需求的治具", s4h:"勾選想詢價的產品並填數量",
+    ffPcie:"PCIe / CableConn Form factor", ffUsb:"USB Form factor", ffDp:"DP / HDMI 請說明需要的 Form factor", ffDpPh:"例如 DP 2.1 Plug / HDMI 2.1 Receptacle",
+    other:"其他需求或客製說明（選填）", next:"下一步", back:"上一步", pickStep:"請先完成「{x}」。", mailTitle:"最後一步：寄出詢價信", mailHow:"以下是您送出的內容，可複製留存。如有補充，歡迎來信：", openMail:"開啟郵件寄出",
+    fitFull:"符合", fitPart:"部分符合", noRec:"目前沒有完全符合的現有產品，送出後我們會依您的條件評估客製方案。", qty:"數量",
+    yourPick:"您的條件", none:"未選", sentTitle:"詢價已送出", sentSaved:"我們已收到您的詢價，會盡快以 Email 回覆報價與交期。",
+    sentCopy:"若想另外留存，可複製以下內容，或直接寄到：", copySum:"複製詢價內容", newInq:"再填一份", needPick:"請勾選至少一項產品，或在「其他需求」說明您的需要。",
+    siteVer:"網站版本", ver:"版本", hwRev:"硬體版次", history:"更新紀錄" },
+  en:{ home:"Home", products:"Shop", articles:"Tech Notes", manuals:"Manuals", contact:"Contact", admin:"Admin", exitAdmin:"Back to site",
+    all:"All products", category:"Category", viewAll:"View all", latest:"Tech notes", specs:"Specifications", features:"Key features", docs:"User manuals",
+    changelog:"Spec revision history", updated:"Updated", rev:"Rev", download:"Download", noManual:"No manual uploaded for this product yet.", item:"Item", value:"Value",
+    product:"Product", doc:"Document", version:"Version", size:"Size", copy:"Copy", copied:"Copied", draft:"Draft", loading:"Loading content…",
+    noData:"Nothing to show yet.", noArticles:"No articles yet.", noProducts:"No products in this category yet.", nomanuals:"No manuals uploaded yet.",
+    notFound:"This page could not be found. It may have been removed.", heroCta1:"Shop fixtures", heroCta2:"Contact us", related:"Related products", inquire:"Request a quote",
+    shop:"Shop", info:"Information", askPrice:"Price on request", faq:"FAQ", faqSub:"Questions about specs, lead time or custom builds? Leave a message and we will reply by email.",
+    name:"Your name *", email:"Email *", company:"Company", message:"Message", submit:"Submit", sending:"Sending…",
+    sent:"Thanks, we received your message and will reply soon.", updates:"Website update history", updatesSub:"Every update to products, articles and site settings, newest first.", curVer:"Current site version", sendErr:"The request could not be sent. Please use the email button below, or write to ", needFields:"Please fill in your name and email.", sendFail:"The message could not be sent. Please email us at ",
+    about:"About us", aboutProduct:"Product",
+    inqTitle:"FAQ · Request a quote", inqSub:"Answer a few questions and we will list the fixtures that match. Tick the ones you want and send; we reply by email with price and lead time.",
+    s1:"Fixture type", s1q:"What kind of fixtures are you looking for?", s1h:"Select all that apply", s2:"DUT", s2q:"What kind of DUT are you going to test?",
+    s3:"Form factor", s3q:"Which form factors do you need?", s3h:"Select all that apply, or skip if unsure",
+    s4:"Matches", s4q:"Fixtures that match your needs", s4h:"Tick the products to quote and enter a quantity",
+    ffPcie:"PCIe / CableConn form factor", ffUsb:"USB form factor", ffDp:"DP / HDMI: please specify the form factor", ffDpPh:"e.g. DP 2.1 plug / HDMI 2.1 receptacle",
+    other:"Other needs or custom requirements (optional)", next:"Next", back:"Back", pickStep:"Please complete \"{x}\" first.", mailTitle:"Last step: send the email", mailHow:"Here is what you sent; copy it for your records. For anything else, write to", openMail:"Open email",
+    fitFull:"Match", fitPart:"Partial", noRec:"No existing product fully matches yet. Send the request and we will evaluate a custom build.", qty:"Qty",
+    yourPick:"Your requirements", none:"Not selected", sentTitle:"Request sent", sentSaved:"We received your request and will reply by email with price and lead time.",
+    sentCopy:"To keep a copy, copy the summary below, or send it to:", copySum:"Copy summary", newInq:"Start another", needPick:"Please tick at least one product, or describe your needs under Other needs.",
+    siteVer:"Site version", ver:"Version", hwRev:"HW rev", history:"Update history" }
+};
+
+const S = {
+  lang:"zh", products:[], articles:[], settings:null, wizard:null, release:null, log:[], loaded:false, failed:false,
+  cat:"all", pImg:0, pTab:"specs", inq:null, inqMsg:"", inqDone:null, sending:false
+};
+const blankInq = () => ({step:1, company:"", name:"", email:"", sel:{}, text:{}, other:"", picks:{}});
+S.inq = blankInq();
+const bumpV = (v, kind) => { const p = String(v||"1.0.0").replace(/^v/i,"").split(".").map(n=>parseInt(n,10)||0); while(p.length<3) p.push(0);
+  if(kind==="major") return `${p[0]+1}.0.0`; if(kind==="minor") return `${p[0]}.${p[1]+1}.0`; return `${p[0]}.${p[1]}.${p[2]+1}`; };
+const vfmt = v => v ? "v" + String(v).replace(/^v/i,"") : "";
+try{ const l = localStorage.getItem("afh-lang"); if(l==="en"||l==="zh") S.lang = l; }catch(e){}
+
+const L = k => UI[S.lang][k] ?? k;
+const T = o => { if(!o) return ""; if(typeof o==="string") return o; return o[S.lang] || o.zh || o.en || ""; };
+const TL = o => { if(!o) return []; const a = o[S.lang]; return (a && a.length) ? a : (o.zh || o.en || []); };
+const ST = () => S.settings || {};
+const DEF = {
+  brand:"Test Fixture Solution",
+  heroTitle:{zh:"Testing into your Future", en:"Testing into your Future"},
+  heroSub:{zh:"PCIe、MCIO、USB 高速介面測試治具與工具，出貨附 TDR 阻抗與插入損耗量測。", en:"Test fixtures and tools for PCIe, MCIO and USB, shipped with TDR impedance and insertion-loss data."},
+  bandText:{zh:"Test Fixture & Tools", en:"Test Fixture & Tools"},
+  aboutTitle:{zh:"全方位解決您測試的困擾", en:"Solving your test challenges end to end"},
+  aboutText:{zh:"從治具設計、量測驗證到自動化切換工具，一次到位。", en:"From fixture design and measurement validation to automated switching tools."},
+  values:[
+    {t:{zh:"治具設計",en:"Fixture design"}, d:{zh:"PCIe CLB/CBB、MCIO、U.2/U.3、E1/E3、OCP、M.2 等介面，依規範控制阻抗與插入損耗。",en:"PCIe CLB/CBB, MCIO, U.2/U.3, E1/E3, OCP and M.2, with impedance and insertion loss controlled to spec."}},
+    {t:{zh:"出貨量測",en:"Shipping measurements"}, d:{zh:"每片治具附 TDR 阻抗與 Sdd21 量測報告，2x-Thru 可依 IEEE 370 去嵌入。",en:"Every fixture ships with TDR impedance and Sdd21 data; 2x-Thru boards support IEEE 370 de-embedding."}},
+    {t:{zh:"自動化工具",en:"Automation tools"}, d:{zh:"訊號切換器與網頁控制面板，減少換線時間，讓測試流程可重複。",en:"Signal switchers and browser control panels that cut re-cabling time and make runs repeatable."}}
+  ]
+};
+const SV = k => { const v = ST()[k]; return (v && (typeof v!=="object" || T(v))) ? v : DEF[k]; };
+
+/* ---------- markdown (escapes first) ---------- */
+function inline(s){
+  s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(((?:\/uploads\/|https:\/\/)[^\s)]+)\)/g, (m,a,u)=>`<img src="${u}" alt="${a}" loading="lazy">`);
+  s = s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|#[\w.~-]+|\/uploads\/[^\s)]+)\)/g, (m,t,u)=>`<a href="${u}"${u.startsWith("#")?"":' target="_blank" rel="noopener"'}>${t}</a>`);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return s;
+}
+function md(src){
+  const lines = String(src||"").replace(/\r/g,"").split("\n");
+  let out = [], i = 0;
+  while(i < lines.length){
+    let ln = lines[i];
+    if(/^```/.test(ln)){ const buf=[]; i++; while(i<lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`); continue; }
+    let h = ln.match(/^(#{1,3})\s+(.*)/);
+    if(h){ const lv = Math.min(3, h[1].length+1); out.push(`<h${lv}>${inline(h[2])}</h${lv}>`); i++; continue; }
+    if(/^\s*\|/.test(ln) && i+1<lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i+1])){
+      const cells = r => r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      const head = cells(ln); i += 2; const rows=[];
+      while(i<lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]));
+      out.push(`<div class="tw"><table><thead><tr>${head.map(c=>`<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    if(/^\s*[-*]\s+/.test(ln)){ const it=[]; while(i<lines.length && /^\s*[-*]\s+/.test(lines[i])) it.push(lines[i++].replace(/^\s*[-*]\s+/,"")); out.push(`<ul>${it.map(x=>`<li>${inline(x)}</li>`).join("")}</ul>`); continue; }
+    if(/^\s*\d+\.\s+/.test(ln)){ const it=[]; while(i<lines.length && /^\s*\d+\.\s+/.test(lines[i])) it.push(lines[i++].replace(/^\s*\d+\.\s+/,"")); out.push(`<ol>${it.map(x=>`<li>${inline(x)}</li>`).join("")}</ol>`); continue; }
+    if(/^>\s?/.test(ln)){ const it=[]; while(i<lines.length && /^>\s?/.test(lines[i])) it.push(lines[i++].replace(/^>\s?/,"")); out.push(`<blockquote>${inline(it.join(" "))}</blockquote>`); continue; }
+    if(!ln.trim()){ i++; continue; }
+    const p=[]; while(i<lines.length && lines[i].trim() && !/^(#{1,3}\s|```|\s*[-*]\s+|\s*\d+\.\s+|>|\s*\|)/.test(lines[i])) p.push(lines[i++]);
+    if(!p.length){ p.push(lines[i++]); }
+    out.push(`<p>${p.map(inline).join("<br>")}</p>`);
+  }
+  return out.join("");
+}
+
+/* ---------- placeholder: fixture board + yellow-capped SMA cable bundle ---------- */
+function placeholder(p){
+  const cat = p.category || "";
+  const model = esc(p.model || "");
+  let board = "";
+  if(cat==="mcio"){ board = `<rect x="40" y="120" width="170" height="120" rx="4" fill="#1F1F22"/><rect x="70" y="150" width="110" height="42" rx="8" fill="none" stroke="#8A8A90" stroke-width="2"/>${Array.from({length:14},(_,k)=>`<rect x="${80+k*7}" y="162" width="3" height="18" fill="#C9A24B"/>`).join("")}`; }
+  else if(cat==="switch"){ board = `<rect x="36" y="110" width="180" height="140" rx="4" fill="#1F1F22"/>${Array.from({length:8},(_,k)=>`<circle cx="${62+k*20}" cy="136" r="6" fill="#C9A24B"/>`).join("")}<rect x="70" y="170" width="110" height="50" fill="#2E2E33"/>`; }
+  else if(cat==="usb"){ board = `<rect x="40" y="130" width="170" height="100" rx="4" fill="#1F1F22"/><rect x="92" y="162" width="66" height="26" rx="13" fill="none" stroke="#8A8A90" stroke-width="2"/><rect x="104" y="170" width="42" height="10" fill="#C9A24B"/>`; }
+  else { board = `<rect x="36" y="112" width="186" height="118" rx="3" fill="#1F1F22"/>${Array.from({length:16},(_,k)=>`<rect x="${46+k*10.5}" y="230" width="6.5" height="22" fill="#C9A24B"/>`).join("")}${Array.from({length:6},(_,k)=>`<circle cx="${62+k*26}" cy="140" r="7" fill="#C9A24B"/>`).join("")}`; }
+  const cables = (ox,oy) => Array.from({length:6},(_,k)=>{ const x = ox + k*15; return `<path d="M${ox+40} ${oy+150} C ${ox+40} ${oy+110}, ${x} ${oy+60}, ${x} ${oy+20}" stroke="#3A3A3E" stroke-width="5" fill="none"/><rect x="${x-3}" y="${oy+70}" width="6" height="18" fill="#9DC3E6"/><circle cx="${x}" cy="${oy+14}" r="7.5" fill="#F2C200"/>`; }).join("");
+  return `<span class="ph" aria-hidden="true"><svg viewBox="0 0 520 400" preserveAspectRatio="xMidYMid meet">
+    ${board}${cables(250,40)}${cables(365,40)}${cables(305,190)}
+    <text x="40" y="300" font-family="Raleway,Arial,sans-serif" font-weight="700" font-size="20" fill="#8A8A90" letter-spacing="1">${model}</text></svg></span>`;
+}
+
+/* ---------- data helpers ---------- */
+const visibleProducts = () => S.products.filter(p => p.published !== false)
+  .sort((a,b)=>(a.order??99)-(b.order??99) || String(a.model).localeCompare(String(b.model)));
+const visibleArticles = () => S.articles.filter(a => a.published !== false)
+  .sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+const cats = () => (ST().categories || []);
+const catName = id => T((cats().find(c=>c.id===id)||{}).name) || id || "";
+const fmtSize = n => !n ? "" : n > 1048576 ? (n/1048576).toFixed(1)+" MB" : Math.max(1,Math.round(n/1024))+" KB";
+const allLoaded = () => S.loaded;
+const pTitle = p => { const n = T(p.name); return p.model ? (n ? `${p.model} - ${n}` : p.model) : n; };
+
+/* ---------- routing ---------- */
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  if(h.startsWith("product-")) return {v:"product", id:h.slice(8)};
+  if(h.startsWith("article-")) return {v:"article", id:h.slice(8)};
+  if(["products","articles","manuals","updates","home","contact","about"].includes(h)) return {v:h};
+  return {v:"home"};
+}
+function go(h){ if(location.hash === "#"+h) render(); else location.hash = h; }
+window.addEventListener("hashchange", () => { S.pImg = 0; S.pTab = "specs"; render(); const r = route();
+  if(r.v==="contact"){ const t = document.getElementById("faq"); if(t){ t.scrollIntoView(); return; } }
+  window.scrollTo(0,0); });
+
+/* product description: one item per line; lines starting with -, *, • or 1. become a bulleted list */
+const BUL = /^\s*(?:[-*•‧・]|\d+[.)、])\s*/;
+function descHTML(text){
+  const lines = String(text||"").replace(/\r/g,"").split("\n").map(s=>s.trimEnd()).filter(s=>s.trim());
+  const out = []; let ul = [], para = [];
+  const flushU = () => { if(ul.length){ out.push(`<ul class="feat">${ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`); ul = []; } };
+  const flushP = () => { if(para.length){ out.push(`<p>${para.map(esc).join("<br>")}</p>`); para = []; } };
+  lines.forEach(l => { if(BUL.test(l)){ flushP(); ul.push(l.replace(BUL,"")); } else { flushU(); para.push(l.trim()); } });
+  flushP(); flushU(); return out.join("");
+}
+const descFirst = text => (String(text||"").split("\n").map(s=>s.replace(BUL,"").trim()).find(Boolean) || "");
+/* ---------- views ---------- */
+function heroHTML(){
+  const img = ST().heroImage;
+  return `<section class="hero ${img?"":"facade"}" ${img?`style="background-image:url('${blob(img)}')"`:""}>
+    <div class="in"><div class="rule"></div><h1>${esc(T(SV("heroTitle")))}</h1><div class="rule"></div>
+      <p>${esc(T(SV("heroSub")))}</p>
+      <div class="ctas"><a class="btn ghost-w" href="#products">${L("heroCta1")}</a><a class="btn ghost-w" href="#contact">${L("heroCta2")}</a></div></div>
+  </section>
+  <section class="band"><h2>${esc(T(SV("bandText")))}</h2></section>`;
+}
+function catSelect(){
+  const list = [{id:"all", name:{zh:UI.zh.all,en:UI.en.all}}, ...cats()];
+  return `<div class="filter"><label for="catsel">${L("category")}</label><select id="catsel" data-action-change="cat">${list.map(c=>`<option value="${esc(c.id)}" ${S.cat===c.id?"selected":""}>${esc(T(c.name))}</option>`).join("")}</select></div>`;
+}
+function productGrid(){
+  const prods = visibleProducts();
+  const shown = S.cat === "all" ? prods : prods.filter(p=>p.category===S.cat);
+  return shown.length ? `<div class="grid">${shown.map(pItem).join("")}</div>` : `<div class="empty">${allLoaded()?L("noProducts"):L("loading")}</div>`;
+}
+function pItem(p){
+  const img = (p.images||[])[0];
+  return `<a class="pitem" href="#product-${esc(p.id)}">
+    <div class="img">${img?`<img src="${blob(img)}" alt="" loading="lazy">`:placeholder(p)}</div>
+    <h3>${esc(pTitle(p))} ${p.published===false?`<span class="tag draft">${L("draft")}</span>`:""}</h3>
+    ${p.price?`<div class="price">${esc(p.price)}</div>`:`<div class="sub">${esc(descFirst(T(p.tagline)))}</div>`}
+  </a>`;
+}
+function aCard(a){
+  return `<a class="acard" href="#article-${esc(a.id)}">
+    <div class="cv">${a.cover?`<img src="${blob(a.cover)}" alt="" loading="lazy">`:`<div class="cvph">${esc((a.tags||[])[0]||"Tech Note")}</div>`}</div>
+    <div class="b"><div class="d">${esc(a.date||"")}</div><h3>${esc(T(a.title))} ${a.published===false?`<span class="tag draft">${L("draft")}</span>`:""}</h3><p>${esc(T(a.summary))}</p>
+      <div class="tags">${(a.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></a>`;
+}
+function aboutHTML(){
+  const vals = ST().values && ST().values.length ? ST().values : DEF.values;
+  return `<section class="sec" id="about"><div class="wrap">
+    <div class="center-hd"><h2>${esc(T(SV("aboutTitle")))}</h2><p>${esc(T(SV("aboutText")))}</p></div>
+    <div class="vals">${vals.map((v,k)=>`<div class="val"><div class="n">0${k+1}</div><h3>${esc(T(v.t))}</h3><p>${esc(T(v.d))}</p></div>`).join("")}</div>
+  </div></section>`;
+}
+/* ---------- inquiry wizard (configurable layers) ---------- */
+/* WIZ().steps[] = { id, title:{zh,en}, q:{zh,en}, hint:{zh,en}, required, multi,
+     groups:[{ id, title:{zh,en}, kind:"options"|"text", options:[..], ph, showIf:{step, any:[..]}|null }] }
+   The last (recommendation) step is fixed and added after the configured steps. */
+const DEFAULT_WIZ = { steps:[
+  { id:"types", title:{zh:"治具類型",en:"Fixture type"}, q:{zh:"您在找哪一類治具？",en:"What kind of fixtures are you looking for?"}, hint:{zh:"可複選",en:"Select all that apply"}, required:true, multi:true,
+    groups:[{id:"g-types", title:{zh:"",en:""}, kind:"options", options:["CableConn","PCIe","USB","DP/HDMI"], showIf:null}] },
+  { id:"dut", title:{zh:"待測物 DUT",en:"DUT"}, q:{zh:"要測試的 DUT 是哪一種？",en:"What kind of DUT are you going to test?"}, hint:{zh:"",en:""}, required:true, multi:true,
+    groups:[{id:"g-dut", title:{zh:"",en:""}, kind:"options", options:["Host","Device"], showIf:null}] },
+  { id:"ff", title:{zh:"介面規格",en:"Form factor"}, q:{zh:"請選擇需要的規格 / Form factor",en:"Which form factors do you need?"}, hint:{zh:"可複選；不確定可直接下一步",en:"Select all that apply, or skip if unsure"}, required:false, multi:true,
+    groups:[
+      {id:"g-pcie", title:{zh:"PCIe / CableConn Form factor",en:"PCIe / CableConn form factor"}, kind:"options", options:["CEM","OCP/NIC3.0","E1/E3","M.2","U.2/U.3","MCIO"], showIf:{step:"types", any:["PCIe","CableConn"]}},
+      {id:"g-usb", title:{zh:"USB Form factor",en:"USB form factor"}, kind:"options", options:["USB-C 2.0","USB-C 3.0","USB-A 2.0","USB-A 3.0"], showIf:{step:"types", any:["USB"]}},
+      {id:"g-dp", title:{zh:"DP / HDMI 請說明需要的 Form factor",en:"DP / HDMI: please specify the form factor"}, kind:"text", options:[], ph:"DP 2.1 Plug / HDMI 2.1 Receptacle", showIf:{step:"types", any:["DP/HDMI"]}}
+    ] }
+]};
+const WIZ = () => (S.wizard && Array.isArray(S.wizard.steps) && S.wizard.steps.length) ? S.wizard : DEFAULT_WIZ;
+const CAT_TAGS = { pcie:{types:["PCIe"]}, mcio:{types:["CableConn","PCIe"], ff:["MCIO"]}, usb:{types:["USB"]}, dp:{types:["DP/HDMI"]}, hdmi:{types:["DP/HDMI"]} };
+const hasAny = (a,b) => (a||[]).some(x=>(b||[]).includes(x));
+const stepOpts = s => [...new Set((s.groups||[]).filter(g=>g.kind!=="text").flatMap(g=>g.options||[]))];
+function groupVisible(g, q){ if(!g.showIf || !g.showIf.step || !(g.showIf.any||[]).length) return true; return hasAny(q.sel[g.showIf.step], g.showIf.any); }
+const visGroups = (s,q) => (s.groups||[]).filter(g=>groupVisible(g,q));
+const visSteps = q => WIZ().steps.filter(s => visGroups(s,q).length);
+function pruneInq(q){
+  WIZ().steps.forEach(s => {
+    const vg = visGroups(s,q);
+    const allowed = vg.filter(g=>g.kind!=="text").flatMap(g=>g.options||[]);
+    if(q.sel[s.id]) q.sel[s.id] = q.sel[s.id].filter(v=>allowed.includes(v));
+    (s.groups||[]).forEach(g => { if(g.kind==="text" && !vg.includes(g)) delete q.text[g.id]; });
+  });
+}
+function stepAnswered(s,q){ return (q.sel[s.id]||[]).length || visGroups(s,q).some(g=>g.kind==="text" && (q.text[g.id]||"").trim()); }
+function stepSummary(s,q){ return [...(q.sel[s.id]||[]), ...visGroups(s,q).filter(g=>g.kind==="text" && q.text[g.id]).map(g=>q.text[g.id])].join(", "); }
+function prodTags(p){
+  const m = p.match || []; const cat = String(p.category||"").toLowerCase();
+  const c = CAT_TAGS[cat] || CAT_TAGS[Object.keys(CAT_TAGS).find(k=>cat.startsWith(k))] || {};
+  const out = {};
+  WIZ().steps.forEach(s => {
+    const opts = stepOpts(s);
+    const fromMatch = Array.isArray(m) ? m.filter(x => opts.includes(x)) : (m[s.id] || []);
+    out[s.id] = fromMatch.length ? fromMatch : (c[s.id] || []);
+  });
+  return out;
+}
+function recommend(q){
+  const steps = visSteps(q); const first = steps[0]; const out = [];
+  visibleProducts().forEach(p => {
+    const t = prodTags(p); const picked = !!q.picks[p.id];
+    const firstOk = first ? hasAny(t[first.id], q.sel[first.id]) : true;
+    if(!firstOk && !picked) return;
+    let partial = !firstOk, score = (firstOk?5:0) + (picked?20:0);
+    steps.slice(1).forEach(s => { const ch = q.sel[s.id]||[]; const tg = t[s.id]||[];
+      if(ch.length && tg.length){ if(hasAny(tg,ch)) score += 2; else partial = true; } });
+    out.push({p, full:!partial, score});
+  });
+  return out.sort((a,b)=>b.score-a.score || (a.p.order??99)-(b.p.order??99));
+}
+function optBtn(stepId, val, on){ return `<button type="button" class="opt ${on?"on":""}" data-action="inq-opt" data-g="${esc(stepId)}" data-v="${esc(val)}" aria-pressed="${on}"><span class="bx"></span>${esc(val)}</button>`; }
+const recipient = () => ST().email || "casperlee@allion.com";
+function inqSummaryText(q){
+  const picks = Object.entries(q.picks).map(([id,n])=>{ const p = S.products.find(x=>x.id===id); return `  - ${p?pTitle(p):id} × ${n}`; });
+  const steps = visSteps(q);
+  const lines = [ "Customer Test Tools Inquiry", "----------------------------------------",
+    `${L("company").replace(" *","")}: ${q.company}`, `${L("name").replace(" *","")}: ${q.name}`, `${L("email").replace(" *","")}: ${q.email}`, "",
+    ...steps.map((s,k)=>`${k+1}. ${T(s.title)}: ${stepSummary(s,q)||"-"}`),
+    `${steps.length+1}. ${L("s4")}:`, ...(picks.length?picks:["  -"]) ];
+  if(q.other) lines.push("", `${L("other")}: ${q.other}`);
+  return lines.join("\n");
+}
+function mailHref(q, text){
+  const subj = "Customer Test Tools Inquiry" + (q.company ? " - " + q.company : "");
+  return `mailto:${recipient()}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
+}
+function faqHTML(){
+  const q = S.inq;
+  if(S.inqDone){
+    const ok = S.inqDone.ok;
+    return `<section class="sec" id="faq" style="background:var(--soft)"><div class="wrap"><div class="faq">
+      <div class="center-hd"><h2>${L("inqTitle")}</h2></div>
+      <div class="wiz"><div class="done-box">
+        <h3 style="font-size:22px">${ok?L("sentTitle"):L("mailTitle")}</h3>
+        <p style="margin:0">${ok?L("sentSaved")+" "+L("mailHow"):L("sendErr")} <span class="sel" id="inq-mail" style="user-select:all;font-weight:600">${esc(recipient())}</span></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">${ok?"":`<a class="btn primary" href="${esc(S.inqDone.href)}">✉ ${L("openMail")}</a>`}<button class="btn ${ok?"primary":""}" data-action="inq-copy">${L("copySum")}</button><button class="btn" data-action="inq-new">${L("newInq")}</button></div>
+        <pre id="inq-sum">${esc(S.inqDone.text)}</pre>
+      </div></div></div></div></section>`;
+  }
+  const steps = visSteps(q); const total = steps.length + 1;
+  if(q.step > total) q.step = total;
+  const st = q.step;
+  const firstMissing = steps.findIndex(s => s.required && !stepAnswered(s,q));
+  const reach = n => firstMissing < 0 || n <= firstMissing + 1;
+  const labels = [...steps.map((s,k)=>[k+1, T(s.title), stepSummary(s,q)]), [total, L("s4"), Object.keys(q.picks).length?Object.keys(q.picks).length+" ✓":""]];
+  let body = "";
+  if(st < total){
+    const s = steps[st-1];
+    body = `<div class="wq">${esc(T(s.q)||T(s.title))}${T(s.hint)?`<small>${esc(T(s.hint))}</small>`:""}</div>
+      ${visGroups(s,q).map(g => {
+        const head = T(g.title) ? `<h4>${esc(T(g.title))}</h4>` : "";
+        if(g.kind==="text") return `<div class="grp">${head}<div class="uline"><input id="inq-t-${esc(g.id)}" data-inq-text="${esc(g.id)}" type="text" maxlength="300" value="${esc(q.text[g.id]||"")}" placeholder="${esc(g.ph||"")}" aria-label="${esc(T(g.title)||T(s.title))}"></div></div>`;
+        return `<div class="grp">${head}<div class="opts">${(g.options||[]).map(v=>optBtn(s.id, v, (q.sel[s.id]||[]).includes(v))).join("")}</div></div>`;
+      }).join("")}`;
+  } else {
+    const recs = recommend(q);
+    body = `<div class="sumbox"><div><b>${L("yourPick")}</b></div>${steps.map(s=>`<div>${esc(T(s.title))}：${esc(stepSummary(s,q)||L("none"))}</div>`).join("")}</div>
+      <div class="wq">${L("s4q")}<small>${L("s4h")}</small></div>
+      ${recs.length?`<div class="recs">${recs.map(({p,full})=>{ const on = !!q.picks[p.id]; const img = (p.images||[])[0];
+        return `<div class="rec ${on?"on":""}"><button type="button" class="opt ${on?"on":""}" style="padding:8px;border:0;background:none" data-action="inq-pick" data-v="${esc(p.id)}" aria-pressed="${on}" aria-label="${esc(p.model)}"><span class="bx"></span></button>
+          <div class="th">${img?`<img src="${blob(img)}" alt="" loading="lazy">`:placeholder(p)}</div>
+          <div class="nm"><b>${esc(p.model||"")}<span class="fit ${full?"full":"part"}">${full?L("fitFull"):L("fitPart")}</span></b><span>${esc(T(p.name))}${p.price?` · ${esc(p.price)}`:""}</span> <a href="#product-${esc(p.id)}" style="font-size:12.5px">→</a></div>
+          ${on?`<label class="qty">${L("qty")}<input type="number" min="1" max="999" id="inq-q-${esc(p.id)}" data-inq-qty="${esc(p.id)}" value="${esc(q.picks[p.id])}"></label>`:"<span></span>"}</div>`; }).join("")}</div>`
+        : `<div class="empty">${allLoaded()?L("noRec"):L("loading")}</div>`}
+      <div class="uline"><label for="inq-other">${L("other")}</label><textarea id="inq-other" data-inq="other" maxlength="3000">${esc(q.other)}</textarea></div>`;
+  }
+  const cols = Math.min(total, 6);
+  return `<section class="sec" id="faq" style="background:var(--soft)"><div class="wrap"><div class="faq">
+    <div class="center-hd"><h2>${L("inqTitle")}</h2><p>${L("inqSub")}</p></div>
+    <form class="f" id="faqform" novalidate>
+      <div class="inq-row">
+        <div class="uline"><label for="inq-company">${L("company")}</label><input id="inq-company" data-inq="company" type="text" autocomplete="organization" maxlength="120" value="${esc(q.company)}"></div>
+        <div class="uline"><label for="inq-name">${L("name")}</label><input id="inq-name" data-inq="name" type="text" autocomplete="name" maxlength="80" value="${esc(q.name)}"></div>
+        <div class="uline"><label for="inq-email">${L("email")}</label><input id="inq-email" data-inq="email" type="email" autocomplete="email" maxlength="120" value="${esc(q.email)}"></div>
+      </div>
+      <div class="inq-lbl">${L("aboutProduct")}</div>
+      <div class="wiz">
+        <div class="steps" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${labels.map(([n,t,sub])=>`<button type="button" class="${n===st?"on":""} ${n<st?"done":""}" data-action="inq-step" data-v="${n}" ${reach(n)?"":"disabled"}><span class="n">${n}</span><span class="tx">${esc(t)}<small>${esc(sub||"—")}</small></span></button>`).join("")}</div>
+        <div class="wbody">${body}</div>
+        <div class="wnav"><span class="msg" id="inq-msg" aria-live="polite">${esc(S.inqMsg)}</span>
+          ${st>1?`<button type="button" class="btn" data-action="inq-back">← ${L("back")}</button>`:""}
+          ${st<total?`<button type="button" class="btn primary" data-action="inq-next">${L("next")} →</button>`:`<button class="btn primary" type="submit" id="q-submit" ${S.sending?"disabled":""}>${S.sending?L("sending"):L("submit")}</button>`}
+        </div>
+      </div>
+    </form></div></div></section>`;
+}
+function renderInq(){ const el = document.getElementById("faq"); if(el){ el.outerHTML = faqHTML(); } else render(); }
+function inqGo(n){
+  const q = S.inq; const steps = visSteps(q);
+  for(let k=0; k<Math.min(n-1, steps.length); k++){
+    const s = steps[k];
+    if(s.required && !stepAnswered(s,q)){ S.inqMsg = L("pickStep").replace("{x}", T(s.title)); q.step = k+1; renderInq(); return; }
+  }
+  S.inqMsg = ""; q.step = Math.min(n, steps.length+1); renderInq();
+  document.getElementById("faq")?.querySelector(".wiz")?.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function vHome(){
+  const arts = visibleArticles().slice(0,3);
+  return `${heroHTML()}
+  <section class="sec pat"><div class="wrap">${catSelect()}${productGrid()}</div></section>
+  ${aboutHTML()}
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-hd"><h2>${L("latest")}</h2><a href="#articles">${L("viewAll")} →</a></div>
+    ${arts.length ? `<div class="alist">${arts.map(aCard).join("")}</div>` : `<div class="empty">${allLoaded()?L("noArticles"):L("loading")}</div>`}
+  </div></section>
+  ${faqHTML()}`;
+}
+function vProducts(){
+  return `<section class="sec pat" style="min-height:60vh"><div class="wrap">${catSelect()}${productGrid()}</div></section>${faqHTML()}`;
+}
+function vProduct(id){
+  const p = S.products.find(x=>x.id===id);
+  if(!p) return `<section class="sec"><div class="wrap"><div class="empty">${allLoaded()?L("notFound"):L("loading")}</div></div></section>`;
+  const imgs = p.images||[]; const cur = imgs[Math.min(S.pImg, imgs.length-1)];
+  const feats = TL(p.features);
+  const specs = p.specs||[]; const mans = p.manuals||[];
+  if(S.pTab!=="specs" && S.pTab!=="docs") S.pTab = "specs";
+  let tab = "";
+  if(S.pTab==="specs") tab = specs.length ? `<div class="tbl-wrap"><table class="spec"><tbody>${specs.map(r=>`<tr><th>${esc(T(r.k))}</th><td>${esc(T(r.v))}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">${L("noData")}</div>`;
+  if(S.pTab==="docs") tab = mans.length ? manTable(mans.map(m=>({m,p})), false) : `<div class="empty">${L("noManual")}</div>`;
+  const related = visibleArticles().filter(a=>(a.products||[]).includes(p.id));
+  return `<section class="sec" style="padding-top:36px"><div class="wrap">
+  <div class="crumb"><a href="#products">${L("products")}</a> / ${esc(catName(p.category))}</div>
+  <div class="pd">
+    <div class="gallery">
+      <div class="main">${cur?`<img src="${blob(cur)}" alt="${esc(T(p.name))}">`:placeholder(p)}</div>
+      ${imgs.length>1?`<div class="thumbs">${imgs.map((im,k)=>`<button class="${k===S.pImg?"on":""}" data-action="pimg" data-v="${k}" aria-label="image ${k+1}"><img src="${blob(im)}" alt=""></button>`).join("")}</div>`:""}
+    </div>
+    <div>
+      <div class="eyebrow">${esc(catName(p.category))}</div>
+      <h1>${esc(pTitle(p))} ${p.published===false?`<span class="tag draft">${L("draft")}</span>`:""}</h1>
+      <div class="price">${esc(p.price || L("askPrice"))}</div>
+      ${T(p.tagline)?`<div class="lead">${descHTML(T(p.tagline))}</div>`:""}
+      <div class="rev">${p.version?`<span class="vtag">${esc(vfmt(p.version))}</span>`:""}${p.rev?`<span class="tag">${L("hwRev")} ${esc(p.rev)}</span>`:""}<span>${L("updated")} ${esc(p.updated||(p.history||[])[0]?.date||"")}</span></div>
+      <div class="prose">${md(T(p.desc))}</div>
+      ${feats.length?`<h3 style="font-size:18px;margin:22px 0 10px">${L("features")}</h3><ul class="feat">${feats.map(f=>`<li>${inline(f)}</li>`).join("")}</ul>`:""}
+      <div class="acts"><button class="btn primary" data-action="inquire" data-v="${esc(p.id)}">${L("inquire")}</button>${mans.length?`<button class="btn" data-action="ptab" data-v="docs">${L("docs")} (${mans.length})</button>`:""}</div>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="ptabs">
+    ${[["specs",L("specs")],["docs",L("docs")+(mans.length?` (${mans.length})`:"")]].map(([k,n])=>`<button role="tab" class="${S.pTab===k?"on":""}" data-action="ptab" data-v="${k}">${n}</button>`).join("")}
+  </div>
+  ${tab}
+  ${related.length?`<div style="margin-top:56px"><div class="sec-hd"><h2 style="font-size:26px">${L("articles")}</h2></div><div class="alist">${related.map(aCard).join("")}</div></div>`:""}
+  </div></section>${faqHTML()}`;
+}
+function manTable(rows, showProduct){
+  return `<div class="tbl-wrap"><table class="man"><thead><tr>${showProduct?`<th>${L("product")}</th>`:""}<th>${L("doc")}</th><th>${L("version")}</th><th>${L("updated")}</th><th>${L("size")}</th><th></th></tr></thead><tbody>
+  ${rows.map(({m,p})=>`<tr>${showProduct?`<td><a href="#product-${esc(p.id)}"><b>${esc(p.model)}</b><br><span style="color:var(--muted);font-size:13px">${esc(T(p.name))}</span></a></td>`:""}
+    <td>${esc(T(m.title))}</td><td class="mono">${esc(m.version||"")}</td><td class="mono">${esc(m.date||"")}</td><td class="mono">${fmtSize(m.size)}</td>
+    <td style="text-align:right">${m.file?`<a class="btn sm primary" href="${blob(m.file)}" target="_blank" rel="noopener">${L("download")} PDF</a>`:""}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+function vManuals(){
+  const rows = []; visibleProducts().forEach(p => (p.manuals||[]).forEach(m => rows.push({m,p})));
+  return `<section class="sec"><div class="wrap"><div class="center-hd"><h2>${L("manuals")}</h2></div>
+    ${rows.length ? manTable(rows, true) : `<div class="empty">${allLoaded()?L("nomanuals"):L("loading")}</div>`}</div></section>`;
+}
+function vArticles(){
+  const arts = visibleArticles();
+  return `<section class="sec"><div class="wrap"><div class="center-hd"><h2>${L("articles")}</h2></div>
+    ${arts.length ? `<div class="alist">${arts.map(aCard).join("")}</div>` : `<div class="empty">${allLoaded()?L("noArticles"):L("loading")}</div>`}</div></section>`;
+}
+function vArticle(id){
+  const a = S.articles.find(x=>x.id===id);
+  if(!a) return `<section class="sec"><div class="wrap"><div class="empty">${allLoaded()?L("notFound"):L("loading")}</div></div></section>`;
+  const rel = (a.products||[]).map(pid=>S.products.find(p=>p.id===pid && (p.published!==false))).filter(Boolean);
+  return `<section class="sec" style="padding-top:36px"><div class="wrap"><article class="art">
+    <div class="crumb"><a href="#articles">← ${L("articles")}</a></div>
+    <div class="eyebrow">${(a.tags||[]).map(esc).join(" · ")}</div>
+    <h1>${esc(T(a.title))}</h1>
+    <div class="meta">${a.version?`<span class="vtag" title="${esc((a.history||[])[0]?.note||"")}">${esc(vfmt(a.version))}</span>`:""}<span>${esc(a.date||"")}</span>${a.updated && a.updated!==a.date?`<span>${L("updated")} ${esc(a.updated)}</span>`:""}${a.author?`<span>${esc(a.author)}</span>`:""}${a.published===false?`<span class="tag draft">${L("draft")}</span>`:""}</div>
+    ${a.cover?`<div class="cover"><img src="${blob(a.cover)}" alt=""></div>`:""}
+    <div class="md">${md(T(a.body))}</div>
+  </article>
+  ${rel.length?`<div style="margin-top:56px"><div class="center-hd"><h2 style="font-size:26px">${L("related")}</h2></div><div class="grid">${rel.map(pItem).join("")}</div></div>`:""}
+  </div></section>`;
+}
+
+
+function vAbout(){ return aboutHTML(); }
+
+/* ---------- render ---------- */
+function render(){
+  document.documentElement.lang = S.lang==="zh" ? "zh-Hant" : "en";
+  const r = route();
+  $("#brand").textContent = ST().brand || DEF.brand;
+  const navItems = [["home","home"],["products","products"],["articles","articles"],["manuals","manuals"],["about","about"],["contact","contact"]];
+  const onKey = r.v==="product"?"products":r.v==="article"?"articles":r.v==="updates"?"about":r.v;
+  $("#nav").innerHTML = navItems.map(([h,k])=>`<a href="#${h}" class="${onKey===h?"on":""}">${L(k)}</a>`).join("");
+  $("#lang-zh").classList.toggle("on", S.lang==="zh"); $("#lang-en").classList.toggle("on", S.lang==="en");
+  let html = "";
+  if(S.failed && r.v!=="home") html = `<section class="sec"><div class="wrap"><div class="empty">${L("noData")}</div></div></section>`;
+  else if(r.v==="home" || r.v==="contact") html = vHome();
+  else if(r.v==="about" || r.v==="updates") html = vAbout();
+  else if(r.v==="products") html = vProducts();
+  else if(r.v==="product") html = vProduct(r.id);
+  else if(r.v==="articles") html = vArticles();
+  else if(r.v==="article") html = vArticle(r.id);
+  else if(r.v==="manuals") html = vManuals();
+  $("#app").innerHTML = html;
+  const st = ST(); const brand = st.brand || DEF.brand; const rel = S.release || {};
+  $("#foot").innerHTML = `<div class="fgrid">
+    <div><div class="brand" style="font-size:19px">${esc(brand)}</div><p style="margin:8px 0 0;color:var(--muted)">${esc(T(SV("heroTitle")))}</p></div>
+    <div><h4>${L("shop")}</h4><a href="#products">${L("products")}</a><a href="#manuals">${L("manuals")}</a></div>
+    <div><h4>${L("info")}</h4><a href="#about">${L("about")}</a><a href="#articles">${L("articles")}</a><a href="#contact">${L("contact")}</a></div>
+    <div><h4>${L("contact")}</h4>${st.email?`<div><span class="sel" id="c-mail">${esc(st.email)}</span> <button class="linkbtn" data-action="copy" data-v="${esc(st.email)}">${L("copy")}</button></div>`:""}${st.phone?`<div class="sel">${esc(st.phone)}</div>`:""}</div>
+  </div>
+  <div class="copy"><span>© ${new Date().getFullYear()} ${esc(st.org || "Allion Labs")}</span><span>${esc(brand)} · ${L("siteVer")} <span class="mono">${esc(vfmt(rel.version||""))}</span>${rel.updated?` · ${esc(rel.updated)}`:""}${rel.commit?` · <span class="mono">${esc(rel.commit)}</span>`:""}</span></div>`;
+}
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(()=>t.hidden=true, 2200); }
+window.addEventListener("hashchange", () => { S.pImg = 0; S.pTab = "specs"; render(); const r = route();
+  if(r.v==="contact"){ const t = document.getElementById("faq"); if(t){ t.scrollIntoView(); return; } }
+  window.scrollTo(0,0); });
+document.addEventListener("change", e => { if(e.target.id==="catsel"){ S.cat = e.target.value; render(); } });
+
+/* ---------- inquiry: submit to Netlify Forms (Netlify emails each submission) ---------- */
+document.addEventListener("submit", async e => {
+  if(e.target.id !== "faqform") return;
+  e.preventDefault();
+  const q = S.inq;
+  const msg = m => { S.inqMsg = m; const n = $("#inq-msg"); if(n) n.textContent = m; };
+  q.name = q.name.trim(); q.email = q.email.trim(); q.company = q.company.trim();
+  if(!q.name || !q.email || !/.+@.+\..+/.test(q.email)){ msg(L("needFields")); document.getElementById(q.name?"inq-email":"inq-name")?.focus(); return; }
+  { const last = visSteps(q).length+1; if(q.step < last) { inqGo(last); return; } }
+  if(!Object.keys(q.picks).length && !q.other.trim()){ msg(L("needPick")); return; }
+  if(S.sending) return;
+  const text = inqSummaryText(q);
+  const picks = Object.entries(q.picks).map(([id,n])=>{ const p = S.products.find(x=>x.id===id); return `${p?pTitle(p):id} × ${n}`; });
+  const fields = {
+    "form-name":"inquiry",
+    subject:`詢價 Inquiry: ${q.company||q.name}${picks.length?" - "+picks.map(x=>x.split(" - ")[0]).join(", "):""}`,
+    company:q.company, name:q.name, email:q.email,
+    requirements: visSteps(q).map(s=>`${T(s.title)}: ${stepSummary(s,q)||"-"}`).join("\n"),
+    products: picks.join("\n") || "-",
+    other: q.other, lang: S.lang, summary: text,
+    "bot-field": document.getElementById("inq-bot")?.value || ""
+  };
+  S.sending = true; renderInq();
+  let ok = false;
+  try{
+    const res = await fetch("/", { method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(fields).toString() });
+    ok = res.ok;
+  }catch(_){ ok = false; }
+  S.sending = false;
+  S.inqDone = {text, ok, href:mailHref(q, text)}; S.inqMsg = "";
+  renderInq();
+  document.getElementById("faq")?.scrollIntoView({behavior:"smooth"});
+});
+document.addEventListener("input", e => {
+  const el = e.target; if(!el.dataset) return;
+  if(el.dataset.inqText){ S.inq.text[el.dataset.inqText] = el.value; return; }
+  if(el.dataset.inq){ S.inq[el.dataset.inq] = el.value; if(S.inqMsg){ S.inqMsg=""; const n=$("#inq-msg"); if(n) n.textContent=""; } }
+  else if(el.dataset.inqQty){ const n = Math.max(1, Math.min(999, parseInt(el.value,10)||1)); S.inq.picks[el.dataset.inqQty] = n; }
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-action]"); if(!b) return;
+  const a = b.dataset.action, v = b.dataset.v;
+  switch(a){
+    case "lang": S.lang = v; try{ localStorage.setItem("afh-lang", v); }catch(_){} render(); break;
+    case "go": go(v); break;
+    case "pimg": S.pImg = +v; render(); break;
+    case "ptab": S.pTab = v; render(); document.getElementById("ptabs")?.scrollIntoView({behavior:"smooth"}); break;
+    case "inquire": {
+      const p = S.products.find(x=>x.id===v); const q = S.inq; S.inqDone = null;
+      if(p){ const t = prodTags(p);
+        WIZ().steps.forEach(s => { const tg = t[s.id]||[]; if(!tg.length) return; const cur = q.sel[s.id] = q.sel[s.id]||[];
+          if(s.multi===false){ if(!cur.length) cur.push(tg[0]); } else tg.forEach(x=>{ if(!cur.includes(x)) cur.push(x); }); });
+        pruneInq(q); q.picks[p.id] = q.picks[p.id] || 1; }
+      { const steps = visSteps(q); const miss = steps.findIndex(s=>s.required && !stepAnswered(s,q)); q.step = miss<0 ? steps.length+1 : miss+1; }
+      renderInq(); document.getElementById("faq")?.scrollIntoView({behavior:"smooth"}); break; }
+    case "inq-opt": {
+      const sid = b.dataset.g; const step = WIZ().steps.find(x=>x.id===sid); const arr = S.inq.sel[sid] = S.inq.sel[sid]||[]; const k = arr.indexOf(v);
+      if(k>=0) arr.splice(k,1); else { if(step && step.multi===false) arr.length = 0; arr.push(v); }
+      pruneInq(S.inq);
+      S.inqMsg = ""; renderInq(); break; }
+    case "inq-step": inqGo(+v); break;
+    case "inq-next": inqGo(S.inq.step+1); break;
+    case "inq-back": S.inqMsg = ""; S.inq.step = Math.max(1, S.inq.step-1); renderInq(); break;
+    case "inq-pick": { if(S.inq.picks[v]) delete S.inq.picks[v]; else S.inq.picks[v] = 1; S.inqMsg = ""; renderInq(); break; }
+    case "inq-copy":
+      try{ await navigator.clipboard.writeText(S.inqDone ? S.inqDone.text : ""); toast(L("copied")); }
+      catch(_){ const el = $("#inq-sum"); if(el){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
+      break;
+    case "inq-new": { const keep = {company:S.inq.company, name:S.inq.name, email:S.inq.email}; S.inq = Object.assign(blankInq(), keep); S.inqDone = null; renderInq(); break; }
+    case "copy":
+      try{ await navigator.clipboard.writeText(v); toast(L("copied")); }
+      catch(_){ const el = $("#c-mail"); if(el){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
+      break;
+  }
+});
+
+
+
+/* ---------- boot ---------- */
+render();
+fetch("/data/site.json", {cache:"no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  S.settings = d.settings || null; S.wizard = d.wizard || null; S.products = d.products || []; S.articles = d.articles || [];
+  S.release = d.release || null; S.log = d.log || []; S.loaded = true; pruneInq(S.inq);
+  render();
+  const r = route(); if(r.v==="contact") document.getElementById("faq")?.scrollIntoView();
+}).catch(() => { S.failed = true; S.loaded = true; render(); });
+})();
+</script>
+</body>
+</html>

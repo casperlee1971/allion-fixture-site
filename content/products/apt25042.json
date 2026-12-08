@@ -1,0 +1,104 @@
+{
+  "model": "APT25042",
+  "category": "pcie6",
+  "name": {
+    "en": "PCIe U2/U3 CLB6.0 Test Fixture",
+    "zh": "PCIe U2/U3 CLB6.0 Test Fixture"
+  },
+  "tagline": {
+    "en": "The PCIe U2/U3 CLB6.0 Test Fixture Set \n-PCIe U2/U3 Slot by 16 Test Fixture (Model Name: APT25042) \n-Allion CMTS Board (Model Name: APT23011) \n-SMPM by 8 Cable Module*3 \n\nThe lead time will be 8-10 weeks from order to shipment.",
+    "zh": "The PCIe U2/U3 CLB6.0 Test Fixture Set \n-PCIe U2/U3 Slot by 16 Test Fixture (Model Name: APT25042) \n-Allion CMTS Board (Model Name: APT23011) \n-SMPM by 8 Cable Module*3 \n\nThe lead time will be 8-10 weeks from order to shipment."
+  },
+  "price": "$10,000.00",
+  "rev": "A",
+  "order": 1,
+  "published": true,
+  "images": [
+    "/uploads/products/apt25042.png",
+    "/uploads/products/apt25042-2.png",
+    "/uploads/products/apt25042-3.png",
+    "/uploads/products/apt25042-4.png"
+  ],
+  "desc": {
+    "zh": "",
+    "en": ""
+  },
+  "features": {
+    "en": [],
+    "zh": []
+  },
+  "specs": [
+    {
+      "k": {
+        "en": "Interface",
+        "zh": "介面"
+      },
+      "v": {
+        "en": "",
+        "zh": "U.2 / U.3"
+      }
+    },
+    {
+      "k": {
+        "en": "Type",
+        "zh": "類型"
+      },
+      "v": {
+        "en": "",
+        "zh": "CLB（Compliance Load Board）"
+      }
+    },
+    {
+      "k": {
+        "en": "Specification",
+        "zh": "規範"
+      },
+      "v": {
+        "en": "",
+        "zh": "PCIe 6.0"
+      }
+    }
+  ],
+  "manuals": [],
+  "match": [
+    "Host",
+    "U.2/U.3",
+    "PCIe"
+  ],
+  "version": "1.0.6",
+  "updated": "2026-11-10",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.6",
+      "date": "2026-11-10",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.5",
+      "date": "2026-11-10",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.4",
+      "date": "2026-11-10",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.3",
+      "date": "2026-11-04",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.2",
+      "date": "2026-10-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.1",
+      "date": "2026-10-05",
+      "note": "小修正"
+    }
+  ]
+}

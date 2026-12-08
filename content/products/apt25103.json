@@ -1,0 +1,75 @@
+{
+  "model": "APT25103",
+  "category": "mcio",
+  "name": {
+    "en": "PCIe MCIO 124p X16 CLB6.0 Test Fixture",
+    "zh": "PCIe MCIO 124p X16 CLB6.0 Test Fixture"
+  },
+  "tagline": {
+    "en": "PCIe MCIO 124p X16 CLB6.0 Test Fixture Set",
+    "zh": "PCIe MCIO 124p X16 CLB6.0 測試治具組"
+  },
+  "price": "12000",
+  "rev": "A",
+  "order": 10,
+  "published": true,
+  "images": [
+    "/uploads/products/apt25103.jpg"
+  ],
+  "desc": {
+    "zh": "",
+    "en": ""
+  },
+  "features": {
+    "en": [],
+    "zh": []
+  },
+  "specs": [],
+  "manuals": [],
+  "match": [
+    "Host",
+    "MCIO",
+    "PCIe"
+  ],
+  "version": "1.0.6",
+  "updated": "2026-11-09",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.6",
+      "date": "2026-11-09",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.5",
+      "date": "2026-11-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.4",
+      "date": "2026-11-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.3",
+      "date": "2026-11-04",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.2",
+      "date": "2026-11-04",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.1",
+      "date": "2026-11-03",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.0",
+      "date": "2026-11-03",
+      "note": "初版上架"
+    }
+  ]
+}

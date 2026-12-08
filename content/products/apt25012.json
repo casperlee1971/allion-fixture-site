@@ -1,0 +1,95 @@
+{
+  "model": "APT25012",
+  "category": "pcie6",
+  "name": {
+    "en": "PCIe CEM x16 CLB6.0 Test Fixture Set",
+    "zh": "PCIe CEM x16 CLB6.0 Test Fixture Set"
+  },
+  "tagline": {
+    "en": "PCIe 6.0 CLB test fixture set for OCP x16",
+    "zh": "CEM x16 PCIe 6.0 CLB 測試治具組"
+  },
+  "price": "$12,000.00",
+  "rev": "A",
+  "order": 4,
+  "published": true,
+  "images": [
+    "/uploads/products/apt25012.png",
+    "/uploads/products/apt25012-2.png",
+    "/uploads/products/apt25012-3.png",
+    "/uploads/products/apt25012-4.png",
+    "/uploads/products/apt25012-5.png"
+  ],
+  "desc": {
+    "zh": "",
+    "en": ""
+  },
+  "features": {
+    "en": [],
+    "zh": []
+  },
+  "specs": [
+    {
+      "k": {
+        "en": "Interface",
+        "zh": "介面"
+      },
+      "v": {
+        "en": "",
+        "zh": "OCP NIC"
+      }
+    },
+    {
+      "k": {
+        "en": "Lanes",
+        "zh": "通道數"
+      },
+      "v": {
+        "en": "",
+        "zh": "x16"
+      }
+    },
+    {
+      "k": {
+        "en": "Type",
+        "zh": "類型"
+      },
+      "v": {
+        "en": "CLB fixture set",
+        "zh": "CLB 治具組"
+      }
+    },
+    {
+      "k": {
+        "en": "Specification",
+        "zh": "規範"
+      },
+      "v": {
+        "en": "",
+        "zh": "PCIe 6.0"
+      }
+    }
+  ],
+  "manuals": [],
+  "match": [
+    "Host",
+    "CEM",
+    "PCIe"
+  ],
+  "version": "1.0.2",
+  "updated": "2026-11-05",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.2",
+      "date": "2026-11-05",
+      "note": "小修正"
+    },
+    {
+      "v": "1.0.1",
+      "date": "2026-10-05",
+      "note": "小修正"
+    }
+  ]
+}

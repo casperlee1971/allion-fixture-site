@@ -1,0 +1,32 @@
+{
+  "id": "refclk-100ohm",
+  "title": {
+    "en": "REFCLK impedance on an MCIO x8 fixture: measuring 100 Ω ±10%",
+    "zh": "MCIO x8 治具的 REFCLK 阻抗：100 Ω ±10% 怎麼量"
+  },
+  "summary": {
+    "en": "PCIe data pairs are 85 Ω but REFCLK is 100 Ω. Why they are controlled separately, and which part of the TDR trace to read.",
+    "zh": "PCIe 資料對是 85 Ω，REFCLK 卻是 100 Ω。說明為什麼要分開控制，以及 TDR 量測時該看哪一段。"
+  },
+  "date": "2026-09-18",
+  "author": "Casper Lee",
+  "tags": [
+    "PCIe 6.0",
+    "TDR",
+    "MCIO"
+  ],
+  "products": [
+    "mcio-x8-gen6"
+  ],
+  "cover": "",
+  "published": true,
+  "body": {
+    "zh": "## 為什麼 REFCLK 是 100 Ω\n\nPCIe 的高速資料對以 85 Ω 差分阻抗設計，但 100 MHz 參考時脈（REFCLK）沿用 HCSL 的 **100 Ω** 差分阻抗。治具若把兩者用同一種線寬處理，REFCLK 就會落在規格外。\n\n## TDR 量測要點\n\n- 上升時間設定要與待測速率相符，避免把連接器的反射平滑掉\n- 讀取治具走線平坦段，排除 launch 與連接器區域\n- 判定範圍：90–110 Ω\n\n| 項目 | 規格 | 量測值 |\n|---|---|---|\n| REFCLK Zdiff | 100 Ω ±10% | 98.6–102.8 Ω |\n| 連接器區域最小值 | 參考 | 94.2 Ω |\n\n## 去嵌入\n\n若要取得待測物本身的特性，使用配套的 2x-Thru 板依 IEEE 370 方法去除治具效應。",
+    "en": "## Why REFCLK is 100 Ω\n\nPCIe high-speed data pairs are designed for 85 Ω differential, but the 100 MHz reference clock keeps the HCSL **100 Ω** differential impedance. A fixture that routes both with one trace width puts REFCLK out of spec.\n\n## TDR measurement notes\n\n- Match the rise time to the target data rate so connector reflections are not smoothed away\n- Read the flat section of the fixture trace, excluding the launch and connector\n- Pass window: 90–110 Ω\n\n| Item | Spec | Measured |\n|---|---|---|\n| REFCLK Zdiff | 100 Ω ±10% | 98.6–102.8 Ω |\n| Connector minimum | Reference | 94.2 Ω |\n\n## De-embedding\n\nTo characterize the DUT itself, remove the fixture with the matching 2x-Thru board using the IEEE 370 method."
+  },
+  "version": "1.0.0",
+  "updated": "2026-09-18",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": []
+}

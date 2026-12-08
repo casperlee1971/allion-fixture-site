@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>網站後台 | Test Fixture Solution</title>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+  <script>
+  /* Every save of a product, article or setting gets a new version code:
+     choose 小修正 / 內容更新 / 大改版 in the editor, add a note, and the version
+     (x.y.z) and its history line are written into the file automatically. */
+  (function(){
+    var VERSIONED = { products:1, articles:1, settings:1 };
+    var NOTE = { patch:"小修正", minor:"內容更新", major:"大改版" };
+    function bump(v, kind){
+      var p = String(v || "1.0.0").replace(/^v/i, "").split(".").map(function(n){ return parseInt(n, 10) || 0; });
+      while(p.length < 3) p.push(0);
+      if(kind === "major") return (p[0] + 1) + ".0.0";
+      if(kind === "minor") return p[0] + "." + (p[1] + 1) + ".0";
+      return p[0] + "." + p[1] + "." + (p[2] + 1);
+    }
+    CMS.registerEventListener({
+      name: "preSave",
+      handler: function(ctx){
+        var entry = ctx.entry, data = entry.get("data");
+        if(!VERSIONED[entry.get("collection")] || !data) return data;
+        var today = new Date().toISOString().slice(0, 10);
+        var kind = data.get("change_kind") || "patch";
+        var note = String(data.get("change_note") || "").trim();
+        var cur = data.get("version");
+        var isNew = !cur;
+        var v = isNew ? "1.0.0" : bump(cur, kind);
+        var emptyMap = data.clear(), emptyList = data.toList().clear();
+        var hist = data.get("history"); if(!hist || !hist.unshift) hist = emptyList;
+        var line = emptyMap.set("v", v).set("date", today).set("note", note || (isNew ? "初版" : NOTE[kind]));
+        return data.set("version", v).set("updated", today).set("history", hist.unshift(line).take(40))
+                   .set("change_kind", "patch").set("change_note", "");
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

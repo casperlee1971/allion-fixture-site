@@ -1,0 +1,33 @@
+{
+  "id": "ieee370-2xthru",
+  "title": {
+    "en": "De-embedding test fixtures with IEEE 370 2x-Thru",
+    "zh": "用 IEEE 370 2x-Thru 去嵌入測試治具"
+  },
+  "summary": {
+    "en": "Starting from a 4-port S4P file: the 2x-Thru de-embedding flow and its quality checks.",
+    "zh": "從 4-port S4P 檔案出發，說明 2x-Thru 去嵌入的流程與品質檢查。"
+  },
+  "date": "2026-09-05",
+  "author": "Casper Lee",
+  "tags": [
+    "S-parameter",
+    "IEEE 370",
+    "De-embedding"
+  ],
+  "products": [
+    "mcio-x8-gen6",
+    "cem-x16-gen5"
+  ],
+  "cover": "",
+  "published": true,
+  "body": {
+    "zh": "## 流程\n\n1. 用 VNA 量測 2x-Thru 板，取得 4-port S4P（例如 0.1 MHz–40 GHz）\n2. 將 2x-Thru 拆分為左右兩個治具半邊模型\n3. 以治具模型去除 DUT 量測中的治具效應\n\n## 品質檢查\n\n- 2x-Thru 本身的 TDR 應左右對稱\n- 去嵌入後的 2x-Thru 自我驗證應接近理想直通\n- 檢查被動性與因果性\n\n> 小提醒：2x-Thru 板與治具必須同一批次製作，走線長度與疊構才一致。",
+    "en": "## Flow\n\n1. Measure the 2x-Thru board on a VNA to get a 4-port S4P (e.g. 0.1 MHz–40 GHz)\n2. Split the 2x-Thru into left and right fixture-half models\n3. Remove the fixture from the DUT measurement using those models\n\n## Quality checks\n\n- The 2x-Thru TDR should be symmetric left to right\n- A self-check of the de-embedded 2x-Thru should approach an ideal thru\n- Check passivity and causality\n\n> Tip: build the 2x-Thru board in the same lot as the fixture so trace length and stack-up match."
+  },
+  "version": "1.0.0",
+  "updated": "2026-09-05",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": []
+}

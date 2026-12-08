@@ -1,20 +1,108 @@
 {
+  "brand": "Test Fixture Solution",
+  "heroImage": "/uploads/site/hero.jpg",
+  "heroTitle": {
+    "en": "Testing into your Future",
+    "zh": "Testing into your Future"
+  },
+  "heroSub": {
+    "en": "Test fixtures and tools",
+    "zh": "高速介面測試治具與工具"
+  },
+  "bandText": {
+    "en": "Test Fixture & Tools",
+    "zh": "Test Fixture & Tools"
+  },
+  "aboutTitle": {
+    "en": "Solving your test challenges end to end",
+    "zh": "全方位解決您測試的困擾"
+  },
+  "aboutText": {
+    "en": "From fixture design and measurement validation to automated switching tools.",
+    "zh": "從治具設計、量測驗證到自動化切換工具，一次到位。"
+  },
+  "values": [
+    {
+      "d": {
+        "en": "PCIe CLB/CBB, MCIO, U.2/U.3, E1/E3, OCP and M.2, with impedance and insertion loss controlled to spec.",
+        "zh": "PCIe CLB/CBB、MCIO、U.2/U.3、E1/E3、OCP、M.2 等介面，依規範控制阻抗與插入損耗。"
+      },
+      "t": {
+        "en": "Fixture design",
+        "zh": "治具設計"
+      }
+    },
+    {
+      "d": {
+        "en": "Every fixture ships with TDR impedance and Sdd21 data; 2x-Thru boards support IEEE 370 de-embedding.",
+        "zh": "每片治具附 TDR 阻抗與 Sdd21 量測報告，2x-Thru 可依 IEEE 370 去嵌入。"
+      },
+      "t": {
+        "en": "Shipping measurements",
+        "zh": "出貨量測"
+      }
+    },
+    {
+      "d": {
+        "en": "Signal switchers and browser control panels that cut re-cabling time and make runs repeatable.",
+        "zh": "訊號切換器與網頁控制面板，減少換線時間，讓測試流程可重複。"
+      },
+      "t": {
+        "en": "Automation tools",
+        "zh": "自動化工具"
+      }
+    }
+  ],
   "categories": [
     {
-      "id": "USB Test Fixtures"
-    }
-  ],
-  "heroImage": "/uploads/apt25103-a0.jpg",
-  "brand": "Allion Test Fixture ",
-  "version": "1.0.0",
-  "updated": "2026-11-05",
-  "history": [
+      "id": "pcie6",
+      "name": {
+        "en": "PCIe 6.0",
+        "zh": "PCIe 6.0"
+      }
+    },
     {
-      "v": "1.0.0",
-      "date": "2026-11-05",
-      "note": "初版"
+      "id": "mcio",
+      "name": {
+        "en": "MCIO fixtures",
+        "zh": "MCIO 治具"
+      }
+    },
+    {
+      "id": "iop-switches",
+      "name": {
+        "en": "IOP switches",
+        "zh": "IOP訊號切換器"
+      }
+    },
+    {
+      "id": "usb",
+      "name": {
+        "en": "USB fixtures",
+        "zh": "USB 治具"
+      }
+    },
+    {
+      "id": "hdmi",
+      "name": {
+        "en": "HDMI fixtures",
+        "zh": "HDMI 治具"
+      }
+    },
+    {
+      "id": "dp",
+      "name": {
+        "en": "DP fixtures",
+        "zh": "DP 治具"
+      }
     }
   ],
+  "email": "casperlee@allion.com",
+  "phone": "0918262663",
+  "org": "Allion Labs",
+  "version": "1.0.0",
+  "updated": "2026-11-09",
   "change_kind": "patch",
-  "change_note": ""
+  "change_note": "",
+  "history": []
 }

@@ -1,0 +1,80 @@
+{
+  "model": "APT26999",
+  "category": "pcie6",
+  "name": {
+    "en": "PCIe MCIO 148p CLB6.0 Test Fixture Set",
+    "zh": "PCIe MCIO 148p CLB6.0 Test Fixture Set"
+  },
+  "tagline": {
+    "en": "PCIe 6.0 CLB test fixture set for MCIO 148p",
+    "zh": "MCIO PCIe 6.0 CLB 測試治具組"
+  },
+  "price": "$9,000.00",
+  "rev": "A0",
+  "order": 5,
+  "published": true,
+  "images": [
+    "/uploads/products/apt22105.png",
+    "/uploads/products/apt22105-2.png",
+    "/uploads/products/apt22105-3.png",
+    "/uploads/products/apt22105-4.png",
+    "/uploads/products/apt22105-5.png"
+  ],
+  "desc": {
+    "zh": "",
+    "en": ""
+  },
+  "features": {
+    "en": [],
+    "zh": []
+  },
+  "specs": [
+    {
+      "k": {
+        "en": "Interface",
+        "zh": "介面"
+      },
+      "v": {
+        "en": "",
+        "zh": "M.2"
+      }
+    },
+    {
+      "k": {
+        "en": "Type",
+        "zh": "類型"
+      },
+      "v": {
+        "en": "CLB fixture set",
+        "zh": "CLB 治具組"
+      }
+    },
+    {
+      "k": {
+        "en": "Specification",
+        "zh": "規範"
+      },
+      "v": {
+        "en": "",
+        "zh": "PCIe 6.0"
+      }
+    }
+  ],
+  "manuals": [],
+  "match": [
+    "Host",
+    "MCIO",
+    "PCIe"
+  ],
+  "version": "1.0.0",
+  "updated": "2026-11-09",
+  "change_kind": "patch",
+  "change_note": "",
+  "history": [
+    {
+      "v": "1.0.0",
+      "date": "2026-11-09",
+      "note": "由匯入檔更新"
+    }
+  ]
+}

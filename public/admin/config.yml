@@ -1,0 +1,759 @@
+# Decap CMS configuration for the Allion fixture website.
+# Before first use, replace YOUR-GITHUB-ACCOUNT and YOUR-SITE below (see README.md).
+# This file is plain YAML with no anchors, so it can be edited by hand.
+
+backend:
+  name: github
+  repo: casperlee1971/allion-fixture-site
+  branch: main
+  commit_messages:
+    create: 新增 {{collection}}：{{slug}}
+    update: 更新 {{collection}}：{{slug}}
+    delete: 刪除 {{collection}}：{{slug}}
+    uploadMedia: 上傳檔案 {{path}}
+    deleteMedia: 刪除檔案 {{path}}
+site_url: https://allion-Fixtures.netlify.app
+display_url: https://allion-Fixtures.netlify.app
+locale: zh_Hant
+media_folder: public/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+- name: products
+  label: 產品
+  label_singular: 產品
+  description: 產品介紹、規格表、圖片與使用手冊。取消勾選「上架」即可下架（不會出現在網站上）。
+  folder: content/products
+  format: json
+  extension: json
+  create: true
+  delete: true
+  identifier_field: model
+  slug: '{{model}}'
+  summary: '{{model}} · {{name.zh}} · v{{version}}'
+  sortable_fields:
+  - model
+  - order
+  - version
+  - updated
+  view_filters:
+  - label: 已上架
+    field: published
+    pattern: true
+  - label: 未上架
+    field: published
+    pattern: false
+  fields:
+  - label: 型號 Model
+    name: model
+    widget: string
+    hint: 例如 APT25042。新增後不要再改，網址會用到它。
+  - label: 分類
+    name: category
+    widget: relation
+    collection: settings
+    file: site
+    search_fields:
+    - categories.*.id
+    - categories.*.name.zh
+    value_field: categories.*.id
+    display_fields:
+    - categories.*.name.zh
+    hint: 分類在「網站設定 → 商品分類」新增。
+  - label: 上架
+    name: published
+    widget: boolean
+    default: true
+  - widget: object
+    collapsed: false
+    fields:
+    - label: 中文
+      name: zh
+      widget: string
+      required: false
+    - label: English
+      name: en
+      widget: string
+      required: false
+    label: 產品名稱
+    name: name
+  - widget: object
+    collapsed: false
+    fields:
+    - label: 產品說明（中文，每行一項；行首加「- 」顯示成條列）
+      name: zh
+      widget: text
+      required: false
+    - label: Product Description (English, one item per line; start with "- " for bullets)
+      name: en
+      widget: text
+      required: false
+    label: 產品說明 / Product Description
+    name: tagline
+    required: false
+  - label: 價格（留空顯示「請洽詢」）
+    name: price
+    widget: string
+    required: false
+  - label: 硬體版次 HW Rev
+    name: rev
+    widget: string
+    required: false
+    hint: PCB 版次，與網頁版本碼不同
+  - label: 排序（數字小的在前）
+    name: order
+    widget: number
+    value_type: int
+    default: 10
+    required: false
+  - label: 產品圖片（第一張為主圖，建議 1024×788 去背 PNG）
+    name: images
+    widget: list
+    required: false
+    field:
+      label: 圖片
+      name: image
+      widget: image
+      media_folder: /public/uploads/products
+      public_folder: /uploads/products
+  - widget: object
+    collapsed: false
+    fields:
+    - label: 中文
+      name: zh
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - code
+      - link
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      - quote
+    - label: English
+      name: en
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - code
+      - link
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      - quote
+    label: 產品介紹
+    name: desc
+    required: false
+  - label: 產品特色（一項一行）
+    name: features
+    widget: object
+    required: false
+    fields:
+    - label: 中文
+      name: zh
+      widget: list
+      required: false
+      field:
+        label: 特色
+        name: item
+        widget: string
+    - label: English
+      name: en
+      widget: list
+      required: false
+      field:
+        label: Feature
+        name: item
+        widget: string
+  - label: 規格表
+    name: specs
+    widget: list
+    required: false
+    summary: '{{fields.k.zh}}：{{fields.v.zh}}'
+    fields:
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: string
+        required: false
+      - label: English
+        name: en
+        widget: string
+        required: false
+      label: 項目
+      name: k
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: string
+        required: false
+      - label: English
+        name: en
+        widget: string
+        required: false
+      label: 規格值（中英相同只填中文）
+      name: v
+  - label: 使用手冊（PDF）
+    name: manuals
+    widget: list
+    required: false
+    summary: '{{fields.title.zh}} · {{fields.version}}'
+    fields:
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: string
+        required: false
+      - label: English
+        name: en
+        widget: string
+        required: false
+      label: 文件名稱
+      name: title
+    - label: PDF 檔案
+      name: file
+      widget: file
+      media_folder: /public/uploads/manuals
+      public_folder: /uploads/manuals
+    - label: 文件版本
+      name: version
+      widget: string
+      required: false
+      hint: 例如 1.01
+    - label: 日期
+      name: date
+      widget: datetime
+      format: YYYY-MM-DD
+      date_format: YYYY-MM-DD
+      time_format: false
+      required: false
+  - label: 詢價精靈配對標籤
+    name: match
+    widget: list
+    required: false
+    hint: 填詢價精靈裡的選項文字（大小寫要一樣），例如 PCIe、Host、U.2/U.3。客戶選到這些就會推薦這個產品。留空則依分類判斷。
+  - label: 這次更新的類型
+    name: change_kind
+    widget: select
+    default: patch
+    required: false
+    options:
+    - label: 小修正（文字、圖片）x.y.Z
+      value: patch
+    - label: 規格 / 內容更新 x.Y.0
+      value: minor
+    - label: 大改版 X.0.0
+      value: major
+    hint: 按「儲存」時版本碼會自動依這裡遞增，並寫進更新紀錄。
+  - label: 這次更新了什麼（會顯示在更新紀錄）
+    name: change_note
+    widget: string
+    required: false
+  - label: 目前版本（自動產生，請勿手動修改）
+    name: version
+    widget: string
+    required: false
+  - label: 最後更新日（自動）
+    name: updated
+    widget: string
+    required: false
+  - label: 版本紀錄（自動）
+    name: history
+    widget: list
+    required: false
+    collapsed: true
+    summary: v{{fields.v}} · {{fields.date}} · {{fields.note}}
+    fields:
+    - label: 版本
+      name: v
+      widget: string
+    - label: 日期
+      name: date
+      widget: string
+    - label: 說明
+      name: note
+      widget: string
+      required: false
+  editor:
+    preview: false
+- name: articles
+  label: 技術文章
+  label_singular: 文章
+  folder: content/articles
+  format: json
+  extension: json
+  create: true
+  delete: true
+  identifier_field: id
+  slug: '{{id}}'
+  summary: '{{date}} · {{title.zh}} · v{{version}}'
+  sortable_fields:
+  - date
+  - version
+  fields:
+  - label: 網址代號（英文小寫與 -）
+    name: id
+    widget: string
+    pattern:
+    - ^[a-z0-9-]+$
+    - 只能用英文小寫、數字與 -
+    hint: 例如 pcie-refclk-impedance
+  - label: 發佈
+    name: published
+    widget: boolean
+    default: true
+  - widget: object
+    collapsed: false
+    fields:
+    - label: 中文
+      name: zh
+      widget: string
+      required: false
+    - label: English
+      name: en
+      widget: string
+      required: false
+    label: 標題
+    name: title
+  - widget: object
+    collapsed: false
+    fields:
+    - label: 中文
+      name: zh
+      widget: text
+      required: false
+    - label: English
+      name: en
+      widget: text
+      required: false
+    label: 摘要
+    name: summary
+    required: false
+  - label: 發佈日期
+    name: date
+    widget: datetime
+    format: YYYY-MM-DD
+    date_format: YYYY-MM-DD
+    time_format: false
+  - label: 作者
+    name: author
+    widget: string
+    required: false
+  - label: 標籤
+    name: tags
+    widget: list
+    required: false
+    hint: 用逗號分隔，例如 PCIe, TDR
+  - label: 相關產品
+    name: products
+    widget: relation
+    collection: products
+    search_fields:
+    - model
+    - name.zh
+    value_field: '{{slug}}'
+    display_fields:
+    - model
+    multiple: true
+    required: false
+  - label: 封面圖
+    name: cover
+    widget: image
+    required: false
+    media_folder: /public/uploads/articles
+    public_folder: /uploads/articles
+  - widget: object
+    collapsed: false
+    fields:
+    - label: 中文
+      name: zh
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - code
+      - link
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      - quote
+    - label: English
+      name: en
+      widget: markdown
+      required: false
+      buttons:
+      - bold
+      - code
+      - link
+      - heading-two
+      - heading-three
+      - bulleted-list
+      - numbered-list
+      - quote
+    label: 內文（可直接插入圖片）
+    name: body
+  editor:
+    preview: false
+- name: settings
+  label: 網站設定
+  delete: false
+  files:
+  - name: site
+    label: 網站內容與聯絡資訊
+    file: content/settings/site.json
+    fields:
+    - label: 網站名稱（左上角）
+      name: brand
+      widget: string
+    - label: 主視覺背景圖（建議 1920×800，留空用預設圖樣）
+      name: heroImage
+      widget: image
+      required: false
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: string
+        required: false
+      - label: English
+        name: en
+        widget: string
+        required: false
+      label: 主標題
+      name: heroTitle
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: text
+        required: false
+      - label: English
+        name: en
+        widget: text
+        required: false
+      label: 副標
+      name: heroSub
+      required: false
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: string
+        required: false
+      - label: English
+        name: en
+        widget: string
+        required: false
+      label: 灰色橫幅文字
+      name: bandText
+      required: false
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: string
+        required: false
+      - label: English
+        name: en
+        widget: string
+        required: false
+      label: 關於我們 標題
+      name: aboutTitle
+      required: false
+    - widget: object
+      collapsed: false
+      fields:
+      - label: 中文
+        name: zh
+        widget: text
+        required: false
+      - label: English
+        name: en
+        widget: text
+        required: false
+      label: 關於我們 說明
+      name: aboutText
+      required: false
+    - label: 關於我們 重點
+      name: values
+      widget: list
+      required: false
+      summary: '{{fields.t.zh}}'
+      fields:
+      - widget: object
+        collapsed: false
+        fields:
+        - label: 中文
+          name: zh
+          widget: string
+          required: false
+        - label: English
+          name: en
+          widget: string
+          required: false
+        label: 標題
+        name: t
+      - widget: object
+        collapsed: false
+        fields:
+        - label: 中文
+          name: zh
+          widget: text
+          required: false
+        - label: English
+          name: en
+          widget: text
+          required: false
+        label: 說明
+        name: d
+    - label: 商品分類
+      name: categories
+      widget: list
+      summary: '{{fields.id}} · {{fields.name.zh}}'
+      fields:
+      - label: 代碼（英文小寫，建立後勿改）
+        name: id
+        widget: string
+      - widget: object
+        collapsed: false
+        fields:
+        - label: 中文
+          name: zh
+          widget: string
+          required: false
+        - label: English
+          name: en
+          widget: string
+          required: false
+        label: 名稱
+        name: name
+    - label: 收件 Email（詢價也寄到這裡）
+      name: email
+      widget: string
+      required: false
+    - label: 電話
+      name: phone
+      widget: string
+      required: false
+    - label: 公司/部門
+      name: org
+      widget: string
+      required: false
+    - label: 這次更新的類型
+      name: change_kind
+      widget: select
+      default: patch
+      required: false
+      options:
+      - label: 小修正（文字、圖片）x.y.Z
+        value: patch
+      - label: 規格 / 內容更新 x.Y.0
+        value: minor
+      - label: 大改版 X.0.0
+        value: major
+      hint: 按「儲存」時版本碼會自動依這裡遞增，並寫進更新紀錄。
+    - label: 這次更新了什麼（會顯示在更新紀錄）
+      name: change_note
+      widget: string
+      required: false
+    - label: 目前版本（自動產生，請勿手動修改）
+      name: version
+      widget: string
+      required: false
+    - label: 最後更新日（自動）
+      name: updated
+      widget: string
+      required: false
+    - label: 版本紀錄（自動）
+      name: history
+      widget: list
+      required: false
+      collapsed: true
+      summary: v{{fields.v}} · {{fields.date}} · {{fields.note}}
+      fields:
+      - label: 版本
+        name: v
+        widget: string
+      - label: 日期
+        name: date
+        widget: string
+      - label: 說明
+        name: note
+        widget: string
+        required: false
+  - name: wizard
+    label: 詢價精靈（洽詢商品的每一層）
+    file: content/settings/wizard.json
+    fields:
+    - label: 層級（由上到下依序出現；最後一層「推薦產品」固定，不用設定）
+      name: steps
+      widget: list
+      summary: '{{fields.title.zh}}'
+      fields:
+      - label: 代號（英文，不要重複）
+        name: id
+        widget: string
+        hint: 例如 types、dut、ff。顯示條件會用到它。
+      - widget: object
+        collapsed: false
+        fields:
+        - label: 中文
+          name: zh
+          widget: string
+          required: false
+        - label: English
+          name: en
+          widget: string
+          required: false
+        label: 步驟名稱
+        name: title
+      - widget: object
+        collapsed: false
+        fields:
+        - label: 中文
+          name: zh
+          widget: string
+          required: false
+        - label: English
+          name: en
+          widget: string
+          required: false
+        label: 問題
+        name: q
+        required: false
+      - widget: object
+        collapsed: false
+        fields:
+        - label: 中文
+          name: zh
+          widget: string
+          required: false
+        - label: English
+          name: en
+          widget: string
+          required: false
+        label: 提示
+        name: hint
+        required: false
+      - label: 必填（沒選不能下一步）
+        name: required
+        widget: boolean
+        default: false
+      - label: 可複選
+        name: multi
+        widget: boolean
+        default: true
+      - label: 選項群組
+        name: groups
+        widget: list
+        summary: '{{fields.title.zh}} {{fields.kind}}'
+        fields:
+        - label: 群組代號（英文，不要重複）
+          name: id
+          widget: string
+        - widget: object
+          collapsed: false
+          fields:
+          - label: 中文
+            name: zh
+            widget: string
+            required: false
+          - label: English
+            name: en
+            widget: string
+            required: false
+          label: 群組標題（可留空）
+          name: title
+          required: false
+        - label: 類型
+          name: kind
+          widget: select
+          default: options
+          options:
+          - label: 勾選選項
+            value: options
+          - label: 客戶自行填寫
+            value: text
+        - label: 選項（勾選選項用）
+          name: options
+          widget: list
+          required: false
+        - label: 填寫欄位提示文字（自行填寫用）
+          name: ph
+          widget: string
+          required: false
+        - label: 顯示條件（留空＝一律顯示）
+          name: showIf
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+          - label: 看哪一層的答案（填那一層的代號）
+            name: step
+            widget: string
+            required: false
+          - label: 其中任一項被選就顯示
+            name: any
+            widget: list
+            required: false
+    - label: 這次更新的類型
+      name: change_kind
+      widget: select
+      default: patch
+      required: false
+      options:
+      - label: 小修正（文字、圖片）x.y.Z
+        value: patch
+      - label: 規格 / 內容更新 x.Y.0
+        value: minor
+      - label: 大改版 X.0.0
+        value: major
+      hint: 按「儲存」時版本碼會自動依這裡遞增，並寫進更新紀錄。
+    - label: 這次更新了什麼（會顯示在更新紀錄）
+      name: change_note
+      widget: string
+      required: false
+    - label: 目前版本（自動產生，請勿手動修改）
+      name: version
+      widget: string
+      required: false
+    - label: 最後更新日（自動）
+      name: updated
+      widget: string
+      required: false
+    - label: 版本紀錄（自動）
+      name: history
+      widget: list
+      required: false
+      collapsed: true
+      summary: v{{fields.v}} · {{fields.date}} · {{fields.note}}
+      fields:
+      - label: 版本
+        name: v
+        widget: string
+      - label: 日期
+        name: date
+        widget: string
+      - label: 說明
+        name: note
+        widget: string
+        required: false
+  editor:
+    preview: false
